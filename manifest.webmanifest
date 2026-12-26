@@ -1,0 +1,32 @@
+{
+  "background_color": "#f7f7f5",
+  "description": "多人 KTV 派对竞技：随机抽歌、手动评分、连胜免罚与安全连胜风险，离线可用。",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "zh-CN",
+  "name": "KTV 派对竞技",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "KTV派对",
+  "start_url": ".",
+  "theme_color": "#111111"
+}

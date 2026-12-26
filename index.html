@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KTV 派对竞技</title>
+  <meta name="description" content="多人 KTV 派对竞技游戏：随机抽歌、手动录入评分、连胜免罚与安全连胜风险，离线可用，数据只存在本机。">
+  <meta name="theme-color" content="#111111">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KTV派对">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+  <style>
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f0efec;
+  --text: #16161a;
+  --muted: #6b6b72;
+  --border: #e4e2de;
+  --accent: #6c4cf1;
+  --accent-ink: #ffffff;
+  --danger: #d92d20;
+  --ok: #067647;
+  --warn-bg: #fffaeb;
+  --warn-border: #fedf89;
+  --warn-text: #93370d;
+  --radius: 16px;
+  --tab-height: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101013;
+    --surface: #1b1b20;
+    --surface-2: #26262e;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: #2e2e36;
+    --accent: #8b6cff;
+    --warn-bg: #2b2110;
+    --warn-border: #6b4e12;
+    --warn-text: #fdb022;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.app-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top);
+}
+.header-inner {
+  max-width: 880px; margin: 0 auto; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  width: 42px; height: 42px; flex: none; display: grid; place-items: center;
+  background: #111; color: #fff; border-radius: 12px; font-size: 22px;
+}
+.brand h1 { font-size: 19px; margin: 0; letter-spacing: .01em; }
+.storage-status { margin: 0; font-size: 12px; color: var(--muted); }
+
+.app-main {
+  max-width: 880px; margin: 0 auto;
+  padding: 16px 16px calc(var(--tab-height) + env(safe-area-inset-bottom) + 32px);
+}
+.loading { color: var(--muted); text-align: center; padding: 48px 0; }
+h2.section-title { font-size: 20px; margin: 4px 0 4px; }
+.section-sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+}
+.card h3 { margin: 0 0 10px; font-size: 16px; }
+.card p { margin: 0 0 10px; }
+.muted { color: var(--muted); font-size: 14px; }
+.small { font-size: 13px; }
+.warn {
+  background: var(--warn-bg); border: 1px solid var(--warn-border);
+  color: var(--warn-text); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px;
+}
+.error-text { color: var(--danger); font-size: 14px; min-height: 1.2em; }
+
+.btn {
+  appearance: none; border: 1px solid transparent; cursor: pointer;
+  min-height: 48px; padding: 10px 18px; border-radius: 12px;
+  font-weight: 600; font-size: 15px; display: inline-flex;
+  align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+  touch-action: manipulation;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+.btn-ghost { background: transparent; color: var(--accent); border-color: var(--border); min-height: 40px; padding: 6px 12px; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-block { width: 100%; }
+.btn-sm { min-height: 40px; padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-row .btn { flex: 1 1 auto; }
+
+.field { margin-bottom: 14px; }
+.field label, .field-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.field .hint { font-weight: 400; color: var(--muted); font-size: 13px; }
+input[type="text"], input[type="number"], input[type="search"], select, textarea {
+  width: 100%; min-height: 48px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+}
+textarea { min-height: 84px; resize: vertical; }
+input[type="color"] { width: 56px; height: 48px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 4px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 560px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+
+.segmented { display: flex; background: var(--surface-2); border-radius: 12px; padding: 4px; gap: 4px; }
+.segmented button {
+  flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent;
+  cursor: pointer; font-weight: 600; padding: 8px 4px;
+}
+.segmented button.is-active { background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
+.switch-row .switch-label { font-weight: 600; font-size: 14px; }
+.switch { position: relative; width: 52px; height: 32px; flex: none; }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.switch .track {
+  position: absolute; inset: 0; border-radius: 999px; background: var(--border);
+  transition: background .15s; pointer-events: none;
+}
+.switch .track::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px;
+  border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .15s;
+}
+.switch input:checked + .track { background: var(--accent); }
+.switch input:checked + .track::after { transform: translateX(20px); }
+.switch input:focus-visible + .track { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.chip-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.player-chip {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  border: 1.5px solid var(--border); background: var(--surface);
+  border-radius: 999px; padding: 8px 14px 8px 8px; min-height: 48px; font-weight: 600;
+}
+.player-chip.is-selected { border-color: var(--accent); background: var(--surface-2); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.player-chip input { position: absolute; opacity: 0; }
+.avatar {
+  width: 34px; height: 34px; flex: none; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px;
+}
+.chip-meta { font-size: 12px; color: var(--muted); font-weight: 400; }
+
+.list-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.list-item:last-child { border-bottom: 0; }
+.list-main { flex: 1; min-width: 0; }
+.list-title { font-weight: 600; overflow-wrap: anywhere; }
+.list-sub { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.badge {
+  display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px;
+  border-radius: 999px; background: var(--surface-2); color: var(--muted); margin-right: 4px;
+}
+.badge-accent { background: var(--surface-2); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); }
+.badge-danger { background: #fef3f2; color: var(--danger); }
+.badge-ok { background: #ecfdf3; color: var(--ok); }
+@media (prefers-color-scheme: dark) {
+  .badge-danger { background: #3a1512; } .badge-ok { background: #0c2b1d; }
+}
+.stars { color: #f59e0b; letter-spacing: 1px; font-size: 13px; white-space: nowrap; }
+
+.score-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.score-row:last-child { border-bottom: 0; }
+.score-song { flex: 1; min-width: 0; }
+.score-input { width: 96px; flex: none; text-align: center; font-size: 18px; font-weight: 700; }
+input.score-input { width: 96px; }
+.player-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.player-head .avg { margin-left: auto; text-align: right; }
+.avg strong { font-size: 22px; }
+.avg span { display: block; font-size: 12px; color: var(--muted); }
+
+.result-card.is-penalized { border-color: var(--danger); }
+.result-card.is-exempt { border-color: var(--ok); }
+.penalty-box {
+  background: var(--surface-2); border-radius: 12px; padding: 12px 14px; margin-top: 10px;
+}
+.penalty-box .penalty-text { font-size: 17px; font-weight: 700; margin: 4px 0; }
+.kv { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); }
+.kv b { color: var(--text); }
+
+.progress { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 8px 0 14px; }
+.progress > div { height: 100%; background: var(--accent); border-radius: 999px; transition: width .2s; }
+
+.tab-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab {
+  border: 0; background: transparent; cursor: pointer; min-height: var(--tab-height);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 12px; color: var(--muted); padding: 6px 2px;
+}
+.tab span { font-size: 20px; line-height: 1; }
+.tab.is-active { color: var(--accent); font-weight: 700; }
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--tab-height) + env(safe-area-inset-bottom) + 16px);
+  background: #111; color: #fff; padding: 12px 18px; border-radius: 12px;
+  font-size: 14px; font-weight: 600; z-index: 50; max-width: min(92vw, 480px);
+  text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 60;
+  display: grid; place-items: center; padding: 20px;
+}
+.modal { background: var(--surface); border-radius: 20px; padding: 22px; max-width: 420px; width: 100%; }
+.modal h2 { margin: 0 0 8px; font-size: 18px; }
+.modal p { margin: 0 0 18px; color: var(--muted); }
+.modal-actions { display: flex; gap: 10px; }
+.modal-actions .btn { flex: 1; }
+[hidden] { display: none !important; }
+
+details.history-detail { margin-top: 8px; }
+details.history-detail summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.toolbar > * { flex: 1 1 160px; }
+.empty { text-align: center; color: var(--muted); padding: 28px 12px; }
+.rule-box { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+.rule-box p { margin: 0 0 6px; }
+.rule-box p:last-child { margin-bottom: 0; }
+
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">♪</span>
+        <div>
+          <h1>KTV 派对竞技</h1>
+          <p id="storage-status" class="storage-status">本地数据 · 离线可用</p>
+        </div>
+      </div>
+      <button id="install-btn" class="btn btn-ghost" type="button" hidden>安装应用</button>
+    </div>
+  </header>
+
+  <main id="app" class="app-main" aria-live="polite">
+    <p class="loading">正在加载…</p>
+  </main>
+
+  <nav class="tab-bar" aria-label="主导航">
+    <button type="button" data-tab="match" class="tab is-active"><span aria-hidden="true">🎤</span>对局</button>
+    <button type="button" data-tab="players" class="tab"><span aria-hidden="true">👥</span>玩家</button>
+    <button type="button" data-tab="songs" class="tab"><span aria-hidden="true">🎵</span>歌曲</button>
+    <button type="button" data-tab="penalties" class="tab"><span aria-hidden="true">🎲</span>惩罚</button>
+    <button type="button" data-tab="history" class="tab"><span aria-hidden="true">🏆</span>历史</button>
+    <button type="button" data-tab="data" class="tab"><span aria-hidden="true">💾</span>数据</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="confirm-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <h2 id="confirm-title">确认</h2>
+      <p id="confirm-text"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel" class="btn btn-secondary">取消</button>
+        <button type="button" id="confirm-ok" class="btn btn-danger">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript><p style="padding:16px">本应用需要启用 JavaScript 才能运行。</p></noscript>
+  <script>
+/* js/core.js */
+/* KTV Party Game - pure core logic (browser global + Node CommonJS for tests) */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.KTV_CORE = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const APP_ID = 'ktv-party-game';
+  const BACKUP_VERSION = 1;
+
+  function round(value, places) {
+    const p = Math.pow(10, places == null ? 2 : places);
+    return Math.round((Number(value) + Number.EPSILON) * p) / p;
+  }
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+  function shuffle(arr, rng) {
+    const rand = rng || Math.random;
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function pickRandom(arr, rng) {
+    if (!arr || !arr.length) return null;
+    const rand = rng || Math.random;
+    return arr[Math.floor(rand() * arr.length)];
+  }
+  function makeId(prefix) {
+    if (typeof crypto !== 'undefined' && crypto.randomUUID) return (prefix || 'id') + '-' + crypto.randomUUID();
+    return (prefix || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
+  /* ---------- scores ---------- */
+  function validateScore(value) {
+    if (value === null || value === undefined || (typeof value === 'string' && value.trim() === '')) {
+      return { ok: false, value: null, error: '分数不能为空' };
+    }
+    const n = typeof value === 'number' ? value : Number(String(value).trim());
+    if (!Number.isFinite(n)) return { ok: false, value: null, error: '分数必须是数字' };
+    if (n < 0 || n > 100) return { ok: false, value: null, error: '分数必须在 0～100 之间' };
+    if (Math.abs(n * 10 - Math.round(n * 10)) > 1e-9) {
+      return { ok: false, value: null, error: '分数最多保留一位小数' };
+    }
+    return { ok: true, value: round(n, 1), error: '' };
+  }
+  function average(scores) {
+    const nums = (scores || []).map(Number).filter(Number.isFinite);
+    if (!nums.length) return 0;
+    return round(nums.reduce((s, v) => s + v, 0) / nums.length, 2);
+  }
+
+  /* ---------- CSV ---------- */
+  function parseCSVRows(text) {
+    const src = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    const rows = [];
+    let row = [], field = '', inQuotes = false;
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (src[i + 1] === '"') { field += '"'; i++; }
+          else inQuotes = false;
+        } else field += ch;
+      } else if (ch === '"') {
+        if (field === '') inQuotes = true;
+        else field += ch;
+      } else if (ch === ',') {
+        row.push(field); field = '';
+      } else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && src[i + 1] === '\n') i++;
+        row.push(field); field = '';
+        rows.push(row); row = [];
+      } else field += ch;
+    }
+    if (inQuotes) throw new Error('CSV 引号未闭合');
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(r => r.some(c => String(c).trim() !== ''));
+  }
+
+  function parseEnabled(v) {
+    if (v === undefined || v === null || String(v).trim() === '') return true;
+    const s = String(v).trim().toLowerCase();
+    if (['true', '1', 'yes', 'y', '是', '启用', '开启', 'on'].includes(s)) return true;
+    if (['false', '0', 'no', 'n', '否', '禁用', '关闭', 'off'].includes(s)) return false;
+    return null;
+  }
+  function normalizeLanguage(v) {
+    const s = String(v == null ? '' : v).trim().toLowerCase();
+    if (!s) return 'zh';
+    if (['zh', 'cn', '中文', '汉语', '华语', 'chinese'].includes(s)) return 'zh';
+    if (['en', '英文', '英语', 'english'].includes(s)) return 'en';
+    if (['ja', 'jp', '日文', '日语', '日本語', 'japanese'].includes(s)) return 'ja';
+    return null;
+  }
+  function splitTags(v) {
+    if (Array.isArray(v)) return v.map(x => String(x).trim()).filter(Boolean);
+    return String(v == null ? '' : v).split(/[;；|、\/]/).map(x => x.trim()).filter(Boolean);
+  }
+
+  // Returns { songs, errors:[{line,message}] }. Header row required.
+  function parseSongsCSV(text) {
+    let rows;
+    try { rows = parseCSVRows(text); }
+    catch (e) { return { songs: [], errors: [{ line: 1, message: e.message }] }; }
+    if (!rows.length) return { songs: [], errors: [{ line: 1, message: 'CSV 为空' }] };
+    const header = rows[0].map(h => String(h).trim().toLowerCase());
+    const aliases = {
+      title: ['title', '歌名', '歌曲', '歌曲名', 'name'],
+      artist: ['artist', '歌手', '演唱者', 'singer'],
+      difficulty: ['difficulty', '难度', '星级'],
+      language: ['language', '语言', '语种', 'lang'],
+      tags: ['tags', '标签', 'tag'],
+      enabled: ['enabled', '启用', '是否启用', 'active']
+    };
+    const idx = {};
+    Object.keys(aliases).forEach(key => {
+      idx[key] = header.findIndex(h => aliases[key].includes(h));
+    });
+    if (idx.title < 0) {
+      return { songs: [], errors: [{ line: 1, message: '缺少 title（歌名）列，表头应为 title,artist,difficulty,language,tags,enabled' }] };
+    }
+    const songs = [], errors = [];
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i], line = i + 1;
+      const get = key => (idx[key] >= 0 && r[idx[key]] !== undefined ? String(r[idx[key]]).trim() : '');
+      const title = get('title');
+      if (!title) { errors.push({ line, message: '歌名为空' }); continue; }
+      let difficulty = 3;
+      const dRaw = get('difficulty');
+      if (dRaw !== '') {
+        difficulty = Number(dRaw);
+        if (!Number.isInteger(difficulty) || difficulty < 1 || difficulty > 5) {
+          errors.push({ line, message: '难度必须是 1～5 的整数：' + dRaw }); continue;
+        }
+      }
+      const language = normalizeLanguage(get('language'));
+      if (!language) { errors.push({ line, message: '语言只能是 zh/en/ja：' + get('language') }); continue; }
+      const enabled = parseEnabled(get('enabled'));
+      if (enabled === null) { errors.push({ line, message: 'enabled 无法识别：' + get('enabled') }); continue; }
+      songs.push({
+        title, artist: get('artist'), difficulty, language,
+        tags: splitTags(get('tags')), enabled
+      });
+    }
+    return { songs, errors };
+  }
+
+  function csvEscape(v) {
+    const s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function serializeSongsCSV(songs) {
+    const lines = ['title,artist,difficulty,language,tags,enabled'];
+    (songs || []).forEach(s => {
+      lines.push([
+        csvEscape(s.title), csvEscape(s.artist || ''), s.difficulty || 3,
+        s.language || 'zh', csvEscape(splitTags(s.tags).join(';')),
+        s.enabled === false ? 'false' : 'true'
+      ].join(','));
+    });
+    return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  }
+
+  function normalizeKeyPart(s) {
+    return String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+  function songKey(song) {
+    return normalizeKeyPart(song.title) + '||' + normalizeKeyPart(song.artist);
+  }
+  function dedupeSongs(existing, incoming) {
+    const seen = new Set((existing || []).map(songKey));
+    const added = [], skipped = [];
+    (incoming || []).forEach(song => {
+      const key = songKey(song);
+      if (seen.has(key)) skipped.push(song);
+      else { seen.add(key); added.push(song); }
+    });
+    return { added, skipped };
+  }
+
+  /* ---------- drawing ---------- */
+  function songPool(songs, opts) {
+    const o = opts || {};
+    return (songs || []).filter(s =>
+      s.enabled !== false &&
+      (!o.language || o.language === 'all' || s.language === o.language) &&
+      s.difficulty >= (o.minDifficulty || 1) &&
+      s.difficulty <= (o.maxDifficulty || 5)
+    );
+  }
+
+  /**
+   * Draw songs for a match.
+   * opts: { songs, players, songsPerPlayer, mode:'independent'|'same',
+   *         language, avoidRecent, recentSongIds, rng }
+   * Never silently relaxes difficulty/language. Relaxation order:
+   * recent-avoidance first, then within-match duplicates.
+   */
+  function drawSongs(opts) {
+    const o = opts || {};
+    const players = o.players || [];
+    const per = clamp(parseInt(o.songsPerPlayer, 10) || 1, 1, 5);
+    const recent = new Set(o.recentSongIds || []);
+    const rng = o.rng || Math.random;
+    if (!players.length) return { ok: false, error: '没有选择玩家', assignments: [] };
+
+    if (o.mode === 'same') {
+      const minD = Math.max.apply(null, players.map(p => p.minDifficulty || 1));
+      const maxD = Math.min.apply(null, players.map(p => p.maxDifficulty || 5));
+      if (minD > maxD) {
+        return { ok: false, error: '全员同曲失败：玩家难度范围没有交集（需要 ' + minD + '～' + maxD + ' 星），请调整玩家难度范围。', assignments: [] };
+      }
+      const pool = songPool(o.songs, { language: o.language, minDifficulty: minD, maxDifficulty: maxD });
+      if (!pool.length) {
+        return { ok: false, error: '全员同曲失败：交集难度 ' + minD + '～' + maxD + ' 星' + (o.language && o.language !== 'all' ? '、所选语言' : '') + '下没有已启用的歌曲，请放宽难度/语言或先添加歌曲。', assignments: [] };
+      }
+      let candidates = o.avoidRecent ? pool.filter(s => !recent.has(s.id)) : pool.slice();
+      if (!candidates.length) candidates = pool.slice(); // relax recent first
+      let chosen = shuffle(candidates, rng).slice(0, per);
+      while (chosen.length < per) chosen.push(pickRandom(pool, rng)); // then allow duplicates
+      const ids = chosen.map(s => s.id);
+      return {
+        ok: true, error: '',
+        assignments: players.map(p => ({ playerId: p.id, songIds: ids.slice() }))
+      };
+    }
+
+    // independent: draw narrowest pools first so they are not starved
+    const pools = players.map(p => ({
+      player: p,
+      pool: songPool(o.songs, {
+        language: o.language,
+        minDifficulty: p.minDifficulty || 1,
+        maxDifficulty: p.maxDifficulty || 5
+      })
+    }));
+    const empty = pools.find(x => !x.pool.length);
+    if (empty) {
+      const p = empty.player;
+      return {
+        ok: false,
+        error: '抽歌失败：玩家「' + p.name + '」的难度范围 ' + (p.minDifficulty || 1) + '～' + (p.maxDifficulty || 5) + ' 星' + (o.language && o.language !== 'all' ? '、所选语言' : '') + '下没有已启用的歌曲，请放宽其难度范围或先添加歌曲。',
+        assignments: []
+      };
+    }
+    const used = new Set();
+    const byPlayer = {};
+    const order = pools.slice().sort((a, b) => a.pool.length - b.pool.length);
+    order.forEach(({ player, pool }) => {
+      const ids = [];
+      for (let i = 0; i < per; i++) {
+        let candidates = pool.filter(s => !used.has(s.id) && !(o.avoidRecent && recent.has(s.id)));
+        if (!candidates.length) candidates = pool.filter(s => !used.has(s.id)); // relax recent
+        if (!candidates.length) candidates = pool.slice(); // then allow duplicates
+        const chosen = pickRandom(candidates, rng);
+        ids.push(chosen.id);
+        used.add(chosen.id);
+      }
+      byPlayer[player.id] = ids;
+    });
+    return {
+      ok: true, error: '',
+      assignments: players.map(p => ({ playerId: p.id, songIds: byPlayer[p.id] }))
+    };
+  }
+
+  /* ---------- streak rules ---------- */
+  const DEFAULT_CONFIG = {
+    songsPerPlayer: 2,
+    drawMode: 'independent',
+    language: 'all',
+    avoidRecent: true,
+    pkMode: 'low-rank', // low-rank|high-rank|both-rank|below-threshold|above-threshold|both-threshold
+    countType: 'count', // count|percent
+    penaltyCount: 1,
+    penaltyPercent: 25,
+    lowThreshold: 70,
+    highThreshold: 90,
+    baseLevel: 2,
+    tieMode: 'all', // all|none|random
+    mercy: { mode: 'progressive', startStreak: 2, exemptStreak: 4 },
+    risk: { enabled: true, triggerStreak: 3, step: 2, cap: 10 }
+  };
+
+  function riskPoints(safeStreak, riskCfg) {
+    const cfg = Object.assign({}, DEFAULT_CONFIG.risk, riskCfg || {});
+    if (!cfg.enabled) return 0;
+    const streak = Math.max(0, parseInt(safeStreak, 10) || 0);
+    const trigger = Math.max(1, parseInt(cfg.triggerStreak, 10) || 3);
+    if (streak < trigger) return 0;
+    const step = Math.max(0, Number(cfg.step) || 0);
+    const cap = Math.max(0, Number(cfg.cap) || 0);
+    return round(Math.min(cap, (streak - trigger + 1) * step), 2);
+  }
+
+  function mercyAdjustment(priorPenaltyStreak, mercyCfg, baseLevel) {
+    const cfg = Object.assign({}, DEFAULT_CONFIG.mercy, mercyCfg || {});
+    const base = clamp(parseInt(baseLevel, 10) || 2, 1, 5);
+    const streak = Math.max(0, parseInt(priorPenaltyStreak, 10) || 0);
+    const start = Math.max(1, parseInt(cfg.startStreak, 10) || 2);
+    const exemptAt = Math.max(start + 1, parseInt(cfg.exemptStreak, 10) || 4);
+    const none = { exempt: false, reduction: 0, finalLevel: base, reason: '' };
+    if (cfg.mode === 'off') return none;
+    if ((cfg.mode === 'progressive' || cfg.mode === 'exempt-only') && streak >= exemptAt) {
+      return { exempt: true, reduction: 0, finalLevel: null, reason: '已连续受罚 ' + streak + ' 次，达到免罚线（' + exemptAt + ' 次），本次免罚' };
+    }
+    if ((cfg.mode === 'progressive' || cfg.mode === 'reduce-only') && streak >= start) {
+      const reduction = streak - start + 1;
+      const finalLevel = Math.max(1, base - reduction);
+      return {
+        exempt: false, reduction, finalLevel,
+        reason: '已连续受罚 ' + streak + ' 次，惩罚等级降低 ' + (base - finalLevel) + ' 级（Lv.' + base + ' → Lv.' + finalLevel + '）'
+      };
+    }
+    return none;
+  }
+
+  function validateMatchConfig(cfg, playerCount) {
+    const errors = [];
+    const c = cfg || {};
+    if (playerCount !== undefined && (playerCount < 2 || playerCount > 12)) errors.push('玩家人数必须是 2～12 人');
+    const per = parseInt(c.songsPerPlayer, 10);
+    if (!(per >= 1 && per <= 5)) errors.push('每人歌曲数必须是 1～5 首');
+    if (c.countType === 'count') {
+      const n = parseInt(c.penaltyCount, 10);
+      if (!(n >= 1)) errors.push('受罚人数至少为 1');
+      if (playerCount && n > playerCount) errors.push('受罚人数不能超过玩家人数');
+    } else if (c.countType === 'percent') {
+      const p = Number(c.penaltyPercent);
+      if (!(p > 0 && p <= 100)) errors.push('受罚百分比必须在 1～100 之间');
+    }
+    ['lowThreshold', 'highThreshold'].forEach(k => {
+      const v = Number(c[k]);
+      if (!(v >= 0 && v <= 100)) errors.push('阈值必须在 0～100 之间');
+    });
+    const mercy = c.mercy || {};
+    if (mercy.mode && mercy.mode !== 'off') {
+      const start = parseInt(mercy.startStreak, 10);
+      const exempt = parseInt(mercy.exemptStreak, 10);
+      if (!(start >= 1)) errors.push('降级起始连罚次数至少为 1');
+      if (!(exempt > start)) errors.push('免罚连罚次数必须大于降级起始次数');
+    }
+    const risk = c.risk || {};
+    if (risk.enabled) {
+      if (!(parseInt(risk.triggerStreak, 10) >= 1)) errors.push('风险触发连安次数至少为 1');
+      if (!(Number(risk.step) >= 0)) errors.push('风险步进分不能为负数');
+      if (!(Number(risk.cap) >= 0)) errors.push('风险上限分不能为负数');
+    }
+    return { ok: errors.length === 0, errors };
+  }
+
+  function rankPenaltyCount(cfg, playerCount) {
+    if (cfg.countType === 'percent') {
+      return clamp(Math.ceil(playerCount * (Number(cfg.penaltyPercent) || 0) / 100), 1, playerCount);
+    }
+    return clamp(parseInt(cfg.penaltyCount, 10) || 1, 1, playerCount);
+  }
+
+  // Select `count` from entries sorted worst-first, honouring tie mode at the boundary.
+  function selectRank(entries, count, tieMode, rng, sideLabel, tieEvents) {
+    if (count >= entries.length) return entries.slice();
+    const cutoff = entries[count - 1].eff;
+    const definite = entries.filter(e => e.eff < cutoff - 1e-9);
+    const tied = entries.filter(e => Math.abs(e.eff - cutoff) <= 1e-9);
+    const remaining = count - definite.length;
+    if (tied.length <= remaining) return definite.concat(tied);
+    if (tieMode === 'none') {
+      tieEvents.push({ side: sideLabel, mode: 'none', score: cutoff, tiedPlayerIds: tied.map(e => e.playerId), selectedPlayerIds: [] });
+      return definite;
+    }
+    if (tieMode === 'random') {
+      const chosen = shuffle(tied, rng).slice(0, remaining);
+      tieEvents.push({ side: sideLabel, mode: 'random', score: cutoff, tiedPlayerIds: tied.map(e => e.playerId), selectedPlayerIds: chosen.map(e => e.playerId) });
+      return definite.concat(chosen);
+    }
+    tieEvents.push({ side: sideLabel, mode: 'all', score: cutoff, tiedPlayerIds: tied.map(e => e.playerId), selectedPlayerIds: tied.map(e => e.playerId) });
+    return definite.concat(tied);
+  }
+
+  /**
+   * Determine who is penalized.
+   * results: [{ playerId, average, priorPenaltyStreak, priorSafeStreak }]
+   * Safe-streak risk lowers the penalty threshold in effect:
+   *   low side  effective = average - riskPoints (looks lower -> easier to be picked)
+   *   high side effective = average + riskPoints (looks higher -> easier to be picked)
+   */
+  function determinePenalties(results, cfg, rng) {
+    const config = Object.assign({}, DEFAULT_CONFIG, cfg || {});
+    config.mercy = Object.assign({}, DEFAULT_CONFIG.mercy, (cfg || {}).mercy || {});
+    config.risk = Object.assign({}, DEFAULT_CONFIG.risk, (cfg || {}).risk || {});
+    const rand = rng || Math.random;
+    const tieEvents = [];
+
+    const players = (results || []).map(r => {
+      const avg = round(Number(r.average) || 0, 2);
+      const risk = riskPoints(r.priorSafeStreak, config.risk);
+      return {
+        playerId: r.playerId,
+        average: avg,
+        priorPenaltyStreak: Math.max(0, parseInt(r.priorPenaltyStreak, 10) || 0),
+        priorSafeStreak: Math.max(0, parseInt(r.priorSafeStreak, 10) || 0),
+        riskPoints: risk,
+        lowEffective: round(avg - risk, 2),
+        highEffective: round(avg + risk, 2),
+        selected: false, exempt: false, penalized: false,
+        reasons: [], baseLevel: clamp(parseInt(config.baseLevel, 10) || 2, 1, 5),
+        finalLevel: null, mercyReason: ''
+      };
+    });
+    const byId = {};
+    players.forEach(p => { byId[p.playerId] = p; });
+    const mark = (p, reason) => { p.selected = true; if (!p.reasons.includes(reason)) p.reasons.push(reason); };
+
+    const mode = config.pkMode;
+    if (mode === 'low-rank' || mode === 'high-rank' || mode === 'both-rank') {
+      const count = rankPenaltyCount(config, players.length);
+      if (mode === 'low-rank' || mode === 'both-rank') {
+        const entries = players.map(p => ({ playerId: p.playerId, eff: p.lowEffective }))
+          .sort((a, b) => a.eff - b.eff);
+        selectRank(entries, count, config.tieMode, rand, 'low', tieEvents)
+          .forEach(e => mark(byId[e.playerId], '低分排名受罚（有效分 ' + e.eff + '）'));
+      }
+      if (mode === 'high-rank' || mode === 'both-rank') {
+        // In both-mode, players already picked on the low side are not picked twice.
+        const pool = mode === 'both-rank' ? players.filter(p => !p.selected) : players;
+        const entries = pool.map(p => ({ playerId: p.playerId, eff: -p.highEffective }))
+          .sort((a, b) => a.eff - b.eff);
+        selectRank(entries, Math.min(count, pool.length), config.tieMode, rand, 'high', tieEvents)
+          .forEach(e => mark(byId[e.playerId], '高分排名受罚（有效分 ' + byId[e.playerId].highEffective + '）'));
+      }
+    } else {
+      if (mode === 'below-threshold' || mode === 'both-threshold') {
+        players.forEach(p => {
+          if (p.lowEffective < Number(config.lowThreshold)) {
+            mark(p, '有效分 ' + p.lowEffective + ' 低于阈值 ' + config.lowThreshold);
+          }
+        });
+      }
+      if (mode === 'above-threshold' || mode === 'both-threshold') {
+        players.forEach(p => {
+          if (p.highEffective > Number(config.highThreshold)) {
+            mark(p, '有效分 ' + p.highEffective + ' 高于阈值 ' + config.highThreshold);
+          }
+        });
+      }
+    }
+
+    players.forEach(p => {
+      if (!p.selected) return;
+      const mercy = mercyAdjustment(p.priorPenaltyStreak, config.mercy, p.baseLevel);
+      p.exempt = mercy.exempt;
+      p.finalLevel = mercy.finalLevel;
+      p.mercyReason = mercy.reason;
+      p.penalized = !mercy.exempt;
+    });
+
+    const best = players.length ? Math.max.apply(null, players.map(p => p.average)) : null;
+    const winners = players.filter(p => p.average === best).map(p => p.playerId);
+    return { players, winners, tieEvents };
+  }
+
+  /* ---------- penalty draw ---------- */
+  function choosePenalty(penalties, level, rng) {
+    const enabled = (penalties || []).filter(p => p.enabled !== false);
+    if (!enabled.length) return null;
+    const wanted = clamp(parseInt(level, 10) || 1, 1, 5);
+    const at = lv => enabled.filter(p => p.level === lv);
+    if (at(wanted).length) {
+      return { penalty: pickRandom(at(wanted), rng), requestedLevel: wanted, actualLevel: wanted, fallback: false };
+    }
+    for (let lv = wanted - 1; lv >= 1; lv--) {
+      if (at(lv).length) return { penalty: pickRandom(at(lv), rng), requestedLevel: wanted, actualLevel: lv, fallback: true };
+    }
+    for (let lv = wanted + 1; lv <= 5; lv++) {
+      if (at(lv).length) return { penalty: pickRandom(at(lv), rng), requestedLevel: wanted, actualLevel: lv, fallback: true };
+    }
+    return null;
+  }
+
+  /* ---------- stats / streaks derived from history ---------- */
+  function deriveStats(players, history) {
+    const stats = {};
+    (players || []).forEach(p => {
+      stats[p.id] = {
+        playerId: p.id, matches: 0, songs: 0, totalScore: 0, scoreCount: 0,
+        overallAverage: null, bestMatchAverage: null, worstMatchAverage: null,
+        wins: 0, penalties: 0, exemptions: 0,
+        penaltyStreak: 0, safeStreak: 0, maxPenaltyStreak: 0, maxSafeStreak: 0
+      };
+    });
+    const records = (history || []).slice().sort((a, b) =>
+      String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+    records.forEach(record => {
+      (record.results || []).forEach(r => {
+        if (!stats[r.playerId]) {
+          stats[r.playerId] = {
+            playerId: r.playerId, matches: 0, songs: 0, totalScore: 0, scoreCount: 0,
+            overallAverage: null, bestMatchAverage: null, worstMatchAverage: null,
+            wins: 0, penalties: 0, exemptions: 0,
+            penaltyStreak: 0, safeStreak: 0, maxPenaltyStreak: 0, maxSafeStreak: 0
+          };
+        }
+        const s = stats[r.playerId];
+        s.matches++;
+        const scores = r.scores || [];
+        s.songs += scores.length;
+        scores.forEach(v => { s.totalScore += Number(v) || 0; s.scoreCount++; });
+        const avg = Number(r.average);
+        if (Number.isFinite(avg)) {
+          s.bestMatchAverage = s.bestMatchAverage === null ? avg : Math.max(s.bestMatchAverage, avg);
+          s.worstMatchAverage = s.worstMatchAverage === null ? avg : Math.min(s.worstMatchAverage, avg);
+        }
+        if ((record.winners || []).includes(r.playerId)) s.wins++;
+        if (r.penalized) {
+          s.penalties++;
+          s.penaltyStreak++; s.safeStreak = 0;
+        } else {
+          if (r.exempt) s.exemptions++;
+          s.safeStreak++; s.penaltyStreak = 0;
+        }
+        s.maxPenaltyStreak = Math.max(s.maxPenaltyStreak, s.penaltyStreak);
+        s.maxSafeStreak = Math.max(s.maxSafeStreak, s.safeStreak);
+      });
+    });
+    Object.values(stats).forEach(s => {
+      s.overallAverage = s.scoreCount ? round(s.totalScore / s.scoreCount, 2) : null;
+      delete s.totalScore; delete s.scoreCount;
+    });
+    return stats;
+  }
+
+  /* ---------- backup ---------- */
+  function validateBackup(obj) {
+    const errors = [];
+    if (!obj || typeof obj !== 'object') return { ok: false, errors: ['备份文件不是有效的 JSON 对象'] };
+    if (obj.app !== APP_ID) errors.push('不是本应用的备份文件（app 标识不匹配）');
+    if (obj.version !== BACKUP_VERSION) errors.push('备份版本不受支持：' + obj.version);
+    const data = obj.data;
+    if (!data || typeof data !== 'object') errors.push('备份缺少 data 数据');
+    else {
+      ['players', 'songs', 'penalties', 'history'].forEach(k => {
+        if (!Array.isArray(data[k])) errors.push('备份缺少 ' + k + ' 数组');
+      });
+      if (Array.isArray(data.players)) {
+        data.players.forEach((p, i) => {
+          if (!p || !p.id || !String(p.name || '').trim()) errors.push('第 ' + (i + 1) + ' 位玩家数据不完整');
+        });
+      }
+      if (Array.isArray(data.songs)) {
+        data.songs.forEach((s, i) => {
+          if (!s || !s.id || !String(s.title || '').trim()) errors.push('第 ' + (i + 1) + ' 首歌曲数据不完整');
+        });
+      }
+    }
+    return { ok: errors.length === 0, errors };
+  }
+
+  return {
+    APP_ID, BACKUP_VERSION, DEFAULT_CONFIG,
+    round, clamp, shuffle, pickRandom, makeId,
+    validateScore, average,
+    parseCSVRows, parseSongsCSV, serializeSongsCSV, songKey, dedupeSongs, splitTags, normalizeLanguage,
+    songPool, drawSongs,
+    riskPoints, mercyAdjustment, validateMatchConfig, rankPenaltyCount, determinePenalties,
+    choosePenalty, deriveStats, validateBackup
+  };
+});
+
+</script>
+  <script>
+/* js/data.js */
+/* Built-in song metadata (title/artist only, no lyrics or audio) and default penalties. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.KTV_DATA = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  // [title, artist, difficulty, tags]
+  const ZH = [
+    ['晴天', '周杰伦', 3, '流行;抒情'], ['稻香', '周杰伦', 2, '流行;治愈'],
+    ['七里香', '周杰伦', 3, '流行;抒情'], ['夜曲', '周杰伦', 4, '流行;说唱'],
+    ['告白气球', '周杰伦', 2, '流行;甜歌'], ['光年之外', '邓紫棋', 4, '流行;高音'],
+    ['泡沫', '邓紫棋', 4, '流行;高音'], ['演员', '薛之谦', 3, '流行;伤感'],
+    ['丑八怪', '薛之谦', 4, '流行;高音'], ['小幸运', '田馥甄', 3, '流行;抒情'],
+    ['起风了', '买辣椒也用券', 4, '流行;抒情'], ['像我这样的人', '毛不易', 2, '民谣;抒情'],
+    ['消愁', '毛不易', 3, '民谣'], ['孤勇者', '陈奕迅', 3, '流行;励志'],
+    ['海阔天空', 'Beyond', 4, '摇滚;经典;粤语'], ['光辉岁月', 'Beyond', 3, '摇滚;经典;粤语'],
+    ['喜欢你', 'Beyond', 3, '摇滚;经典;粤语'], ['红日', '李克勤', 3, '经典;粤语;励志'],
+    ['千千阙歌', '陈慧娴', 3, '经典;粤语'], ['月亮代表我的心', '邓丽君', 2, '经典;抒情'],
+    ['童话', '光良', 3, '流行;抒情'], ['江南', '林俊杰', 3, '流行;中国风'],
+    ['修炼爱情', '林俊杰', 4, '流行;高音'], ['匆匆那年', '王菲', 3, '流行;抒情'],
+    ['红豆', '王菲', 3, '经典;抒情'], ['勇气', '梁静茹', 2, '流行;抒情'],
+    ['暖暖', '梁静茹', 2, '流行;甜歌'], ['遇见', '孙燕姿', 3, '流行;抒情'],
+    ['后来', '刘若英', 2, '经典;抒情'], ['朋友', '周华健', 2, '经典;合唱'],
+    ['大海', '张雨生', 4, '经典;高音'], ['吻别', '张学友', 3, '经典;抒情'],
+    ['爱如潮水', '张信哲', 4, '经典;高音'], ['漠河舞厅', '柳爽', 2, '民谣']
+  ];
+  const EN = [
+    ['Shape of You', 'Ed Sheeran', 2, 'pop'], ['Perfect', 'Ed Sheeran', 2, 'pop;ballad'],
+    ['Someone Like You', 'Adele', 4, 'pop;ballad'], ['Rolling in the Deep', 'Adele', 4, 'pop;soul'],
+    ['Hello', 'Adele', 4, 'pop;ballad'], ['Love Story', 'Taylor Swift', 2, 'pop;country'],
+    ['You Belong with Me', 'Taylor Swift', 2, 'pop'], ['Shake It Off', 'Taylor Swift', 3, 'pop;dance'],
+    ['Blank Space', 'Taylor Swift', 3, 'pop'], ['All of Me', 'John Legend', 3, 'ballad'],
+    ['Thinking Out Loud', 'Ed Sheeran', 3, 'ballad'], ['Stay with Me', 'Sam Smith', 3, 'soul;ballad'],
+    ['Counting Stars', 'OneRepublic', 3, 'pop;rock'], ['Demons', 'Imagine Dragons', 3, 'rock'],
+    ['Believer', 'Imagine Dragons', 4, 'rock'], ['Someone You Loved', 'Lewis Capaldi', 3, 'ballad'],
+    ['Blinding Lights', 'The Weeknd', 3, 'pop;dance'], ['Levitating', 'Dua Lipa', 2, 'pop;dance'],
+    ['Hotel California', 'Eagles', 3, 'rock;classic'], ['Yesterday', 'The Beatles', 2, 'classic'],
+    ['Let It Be', 'The Beatles', 2, 'classic'], ['My Heart Will Go On', 'Celine Dion', 4, 'ballad;classic'],
+    ['I Will Always Love You', 'Whitney Houston', 5, 'ballad;diva'], ['Bohemian Rhapsody', 'Queen', 5, 'rock;classic'],
+    ['Imagine', 'John Lennon', 2, 'classic'], ["Can't Help Falling in Love", 'Elvis Presley', 2, 'classic;ballad']
+  ];
+  const JA = [
+    ['Lemon', '米津玄師', 3, 'J-POP'], ['打上花火', 'DAOKO × 米津玄師', 4, 'J-POP'],
+    ['Pretender', 'Official髭男dism', 4, 'J-POP'], ['マリーゴールド', 'あいみょん', 2, 'J-POP'],
+    ['裸の心', 'あいみょん', 3, 'J-POP;バラード'], ['夜に駆ける', 'YOASOBI', 4, 'J-POP'],
+    ['群青', 'YOASOBI', 4, 'J-POP'], ['残酷な天使のテーゼ', '高橋洋子', 3, 'アニメ'],
+    ['千本桜', '黒うさP feat. 初音ミク', 5, 'ボカロ'], ['恋', '星野源', 3, 'J-POP'],
+    ['さくらんぼ', '大塚愛', 3, 'J-POP'], ['小さな恋のうた', 'MONGOL800', 2, 'ロック'],
+    ['世界に一つだけの花', 'SMAP', 2, 'J-POP;合唱'], ['TSUNAMI', 'サザンオールスターズ', 3, 'J-POP;定番'],
+    ['栄光の架橋', 'ゆず', 3, 'J-POP;バラード'], ['粉雪', 'レミオロメン', 3, 'J-POP;バラード'],
+    ['糸', '中島みゆき', 2, '演歌;バラード'], ['上を向いて歩こう', '坂本九', 2, '定番;昭和'],
+    ['川の流れのように', '美空ひばり', 3, '演歌;定番'], ['紅蓮華', 'LiSA', 4, 'アニメ'],
+    ['炎', 'LiSA', 4, 'アニメ;バラード'], ['水平線', 'back number', 3, 'J-POP;バラード'],
+    ['高嶺の花子さん', 'back number', 3, 'J-POP'], ['宿命', 'Official髭男dism', 4, 'J-POP']
+  ];
+
+  function toSongs(list, lang) {
+    return list.map((s, i) => ({
+      id: 'builtin-' + lang + '-' + String(i + 1).padStart(2, '0'),
+      title: s[0], artist: s[1], difficulty: s[2], language: lang,
+      tags: s[3].split(';'), enabled: true, builtin: true
+    }));
+  }
+  const SONGS = toSongs(ZH, 'zh').concat(toSongs(EN, 'en'), toSongs(JA, 'ja'));
+
+  // Safe, funny defaults. No alcohol.
+  const PENALTY_TEXTS = {
+    1: [
+      ['学猫叫三声', '模仿'], ['用播音腔报出下一首歌名', '表演'],
+      ['给大家比个心并保持五秒', '互动'], ['原地转三圈后站稳', '挑战'],
+      ['做一个鬼脸保持十秒', '表演'], ['用方言说一句“今晚我最靓”', '表演']
+    ],
+    2: [
+      ['模仿一种动物走路绕场一圈', '模仿'], ['即兴给水杯写一句广告词并念出来', '表演'],
+      ['用唱歌的方式自我介绍', '表演'], ['闭眼单脚站立十五秒', '挑战'],
+      ['用三种不同语气说“再来一首”', '表演'], ['夸左边玩家三句不重样', '互动']
+    ],
+    3: [
+      ['即兴编四句歌词唱给大家听', '表演'], ['模仿新闻主播播报本局结果', '模仿'],
+      ['夸在场每一位玩家一句话', '互动'], ['跳一段十五秒自创舞蹈', '表演'],
+      ['用肢体动作表演一首歌让大家猜', '互动'], ['用 rap 节奏介绍今晚的菜单', '表演']
+    ],
+    4: [
+      ['即兴演三十秒小品，主题是 KTV 包厢', '表演'], ['模仿三位不同歌手唱同一句歌', '模仿'],
+      ['接下来一分钟只能用疑问句说话', '挑战'], ['为本局赢家做一段颁奖词演讲', '互动'],
+      ['挑战绕口令连说三遍不打结', '挑战'], ['用歌剧腔唱一首儿歌副歌', '表演']
+    ],
+    5: [
+      ['主持下一轮并做一段开场秀', '表演'], ['即兴改编一首歌的歌词唱给大家', '表演'],
+      ['表演一分钟脱口秀，主题自选', '表演'], ['为赢家献唱一首并配上完整动作', '互动'],
+      ['做一节广播体操并喊口号', '挑战'], ['模仿选秀导师点评在场所有人', '模仿']
+    ]
+  };
+  const PENALTIES = [];
+  Object.keys(PENALTY_TEXTS).forEach(level => {
+    PENALTY_TEXTS[level].forEach((p, i) => {
+      PENALTIES.push({
+        id: 'builtin-penalty-' + level + '-' + (i + 1),
+        text: p[0], level: Number(level), category: p[1], tags: [p[1]],
+        enabled: true, builtin: true
+      });
+    });
+  });
+
+  const PLAYER_COLORS = ['#6c4cf1', '#ff4d6d', '#00a896', '#f59e0b', '#3b82f6', '#ec4899',
+    '#10b981', '#f97316', '#8b5cf6', '#06b6d4', '#84cc16', '#ef4444'];
+
+  function defaultPlayers() {
+    return ['玩家一', '玩家二', '玩家三', '玩家四'].map((name, i) => ({
+      id: 'player-' + (i + 1), name, color: PLAYER_COLORS[i],
+      minDifficulty: 1, maxDifficulty: 5, active: true
+    }));
+  }
+
+  return { SONGS, PENALTIES, PLAYER_COLORS, defaultPlayers };
+});
+
+</script>
+  <script>
+/* js/db.js */
+/* IndexedDB key-value wrapper with localStorage / in-memory fallback. */
+(function () {
+  'use strict';
+  const DB_NAME = 'ktv-party-game';
+  const STORE = 'kv';
+  let dbPromise = null;
+  let fallbackMode = null; // null = IndexedDB, 'localStorage', 'memory'
+  const memory = {};
+
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!('indexedDB' in window) || !window.indexedDB) {
+        reject(new Error('IndexedDB unavailable'));
+        return;
+      }
+      const req = window.indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
+      req.onblocked = () => reject(new Error('IndexedDB blocked'));
+    });
+    return dbPromise;
+  }
+
+  function idbOp(mode, run) {
+    return openDB().then(db => new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, mode);
+      const store = tx.objectStore(STORE);
+      const req = run(store);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+      tx.onerror = () => reject(tx.error);
+    }));
+  }
+
+  function lsAvailable() {
+    try {
+      const k = '__ktv_test__';
+      window.localStorage.setItem(k, '1');
+      window.localStorage.removeItem(k);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  async function ensureMode() {
+    if (fallbackMode !== null) return fallbackMode;
+    try { await openDB(); fallbackMode = 'indexeddb'; }
+    catch (e) { fallbackMode = lsAvailable() ? 'localstorage' : 'memory'; }
+    return fallbackMode;
+  }
+
+  async function load(key) {
+    const mode = await ensureMode();
+    try {
+      if (mode === 'indexeddb') {
+        const v = await idbOp('readonly', s => s.get(key));
+        return v === undefined ? null : v;
+      }
+      if (mode === 'localstorage') {
+        const raw = window.localStorage.getItem(DB_NAME + ':' + key);
+        return raw ? JSON.parse(raw) : null;
+      }
+      return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : null;
+    } catch (e) {
+      return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : null;
+    }
+  }
+
+  async function save(key, value) {
+    const mode = await ensureMode();
+    memory[key] = value;
+    try {
+      if (mode === 'indexeddb') await idbOp('readwrite', s => s.put(value, key));
+      else if (mode === 'localstorage') window.localStorage.setItem(DB_NAME + ':' + key, JSON.stringify(value));
+    } catch (e) {
+      // Keep the in-memory copy; the UI warns that storage is degraded.
+      if (fallbackMode === 'indexeddb') fallbackMode = lsAvailable() ? 'localstorage' : 'memory';
+      if (fallbackMode === 'localstorage') {
+        try { window.localStorage.setItem(DB_NAME + ':' + key, JSON.stringify(value)); } catch (err) { /* ignore */ }
+      }
+    }
+  }
+
+  async function remove(key) {
+    const mode = await ensureMode();
+    delete memory[key];
+    try {
+      if (mode === 'indexeddb') await idbOp('readwrite', s => s.delete(key));
+      else if (mode === 'localstorage') window.localStorage.removeItem(DB_NAME + ':' + key);
+    } catch (e) { /* ignore */ }
+  }
+
+  window.KTV_DB = {
+    load, save, remove,
+    storageMode: () => fallbackMode,
+    ready: ensureMode
+  };
+})();
+
+</script>
+  <script>
+/* js/app.js */
+/* KTV Party Game UI. Vanilla JS, no dependencies. */
+(function () {
+  'use strict';
+  const Core = window.KTV_CORE;
+  const Data = window.KTV_DATA;
+  const DB = window.KTV_DB;
+  const $app = document.getElementById('app');
+
+  let state = null;
+  let draft = null;
+  let deferredInstall = null;
+  let saveTimer = null;
+
+  const ui = {
+    tab: 'match',
+    setupConfig: null,
+    selectedPlayerIds: [],
+    setupError: '',
+    playingError: '',
+    lastSavedSummary: '',
+    songSearch: '', songLang: 'all', songDiff: 'all',
+    penaltyLevel: 'all',
+    playerForm: null, songForm: null, penaltyForm: null,
+    importReport: '', backupReport: '',
+    confirming: false
+  };
+
+  /* ---------- helpers ---------- */
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+  function langName(l) { return { zh: '中文', en: '英文', ja: '日语' }[l] || l; }
+  function stars(d) { return '★'.repeat(d) + '☆'.repeat(5 - d); }
+  function fmt(n) {
+    if (n === null || n === undefined || !Number.isFinite(Number(n))) return '—';
+    return String(Core.round(Number(n), 2));
+  }
+  function playerById(id) { return state.players.find(p => p.id === id); }
+  function songById(id) { return state.songs.find(s => s.id === id); }
+  function avatar(player, size) {
+    const name = player ? player.name : '?';
+    const color = player && player.color ? player.color : '#888';
+    const initial = Array.from(String(name).trim())[0] || '?';
+    const style = size ? ' style="width:' + size + 'px;height:' + size + 'px;background:' + esc(color) + '"' : ' style="background:' + esc(color) + '"';
+    return '<span class="avatar" aria-hidden="true"' + style + '>' + esc(initial) + '</span>';
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { el.hidden = true; }, 2600);
+  }
+  function confirmDialog(title, text, okLabel) {
+    return new Promise(resolve => {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-text').textContent = text;
+      const ok = document.getElementById('confirm-ok');
+      const cancel = document.getElementById('confirm-cancel');
+      ok.textContent = okLabel || '确认';
+      modal.hidden = false;
+      ok.focus();
+      const done = val => {
+        modal.hidden = true;
+        ok.onclick = null; cancel.onclick = null;
+        resolve(val);
+      };
+      ok.onclick = () => done(true);
+      cancel.onclick = () => done(false);
+    });
+  }
+  function readFileText(file) {
+    if (file.text) return file.text();
+    // Older Safari fallback.
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(reader.error);
+      reader.readAsText(file);
+    });
+  }
+  function download(filename, content, type) {
+    const blob = new Blob([content], { type: type || 'application/octet-stream' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function defaultState() {
+    const players = Data.defaultPlayers();
+    return {
+      players,
+      songs: clone(Data.SONGS),
+      penalties: clone(Data.PENALTIES),
+      history: [],
+      lastConfig: clone(Core.DEFAULT_CONFIG),
+      selectedPlayerIds: players.map(p => p.id)
+    };
+  }
+  function normalizeState(raw) {
+    const base = defaultState();
+    if (!raw || typeof raw !== 'object') return base;
+    const s = Object.assign(base, raw);
+    if (!Array.isArray(s.players) || !s.players.length) s.players = base.players;
+    if (!Array.isArray(s.songs)) s.songs = base.songs;
+    if (!Array.isArray(s.penalties)) s.penalties = base.penalties;
+    if (!Array.isArray(s.history)) s.history = [];
+    s.lastConfig = Object.assign(clone(Core.DEFAULT_CONFIG), s.lastConfig || {});
+    s.lastConfig.mercy = Object.assign(clone(Core.DEFAULT_CONFIG.mercy), (s.lastConfig || {}).mercy || {});
+    s.lastConfig.risk = Object.assign(clone(Core.DEFAULT_CONFIG.risk), (s.lastConfig || {}).risk || {});
+    if (!Array.isArray(s.selectedPlayerIds)) s.selectedPlayerIds = s.players.filter(p => p.active !== false).map(p => p.id);
+    return s;
+  }
+  function saveState() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { DB.save('appState', state); }, 150);
+  }
+  function saveStateNow() { clearTimeout(saveTimer); return DB.save('appState', state); }
+  function saveDraft() {
+    if (draft) DB.save('draft', draft);
+    else DB.remove('draft');
+  }
+  function stats() { return Core.deriveStats(state.players, state.history); }
+  function recentSongIds() {
+    const ids = [];
+    state.history.slice(-3).forEach(rec => {
+      (rec.assignments || []).forEach(a => (a.songIds || []).forEach(id => ids.push(id)));
+    });
+    return ids;
+  }
+  function isStandalone() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  }
+  function isIOS() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  /* ---------- match: setup ---------- */
+  function pkModeOptions() {
+    return [
+      ['low-rank', '低分受罚（排名）'],
+      ['high-rank', '高分受罚（排名）'],
+      ['both-rank', '最高 + 最低都受罚（排名）'],
+      ['below-threshold', '低于阈值受罚'],
+      ['above-threshold', '高于阈值受罚'],
+      ['both-threshold', '双阈值（过低或过高都受罚）']
+    ];
+  }
+  function isRankMode(m) { return m === 'low-rank' || m === 'high-rank' || m === 'both-rank'; }
+
+  function renderSetup() {
+    const cfg = ui.setupConfig;
+    const activePlayers = state.players.filter(p => p.active !== false);
+    const st = stats();
+    const chips = activePlayers.map(p => {
+      const selected = ui.selectedPlayerIds.includes(p.id);
+      const s = st[p.id] || {};
+      const streak = s.penaltyStreak > 0 ? '连罚 ' + s.penaltyStreak : (s.safeStreak > 0 ? '连安 ' + s.safeStreak : '无连胜');
+      return '<label class="player-chip' + (selected ? ' is-selected' : '') + '">' +
+        '<input type="checkbox" data-select-player="' + esc(p.id) + '"' + (selected ? ' checked' : '') +
+        ' aria-label="选择玩家 ' + esc(p.name) + '">' + avatar(p) +
+        '<span>' + esc(p.name) + '<span class="chip-meta"> ' + p.minDifficulty + '～' + p.maxDifficulty + ' 星 · ' + streak + '</span></span></label>';
+    }).join('');
+
+    const perButtons = [1, 2, 3, 4, 5].map(n =>
+      '<button type="button" data-action="set-per" data-value="' + n + '" class="' +
+      (cfg.songsPerPlayer === n ? 'is-active' : '') + '" aria-pressed="' + (cfg.songsPerPlayer === n) + '">' + n + ' 首</button>').join('');
+
+    let pkFields = '';
+    if (isRankMode(cfg.pkMode)) {
+      pkFields += '<div class="field"><span class="field-label">受罚范围</span>' +
+        '<div class="segmented" role="group" aria-label="受罚范围类型">' +
+        '<button type="button" data-action="set-count-type" data-value="count" class="' + (cfg.countType === 'count' ? 'is-active' : '') + '">按人数</button>' +
+        '<button type="button" data-action="set-count-type" data-value="percent" class="' + (cfg.countType === 'percent' ? 'is-active' : '') + '">按百分比</button></div></div>';
+      if (cfg.countType === 'count') {
+        pkFields += '<div class="field"><label for="cfg-penalty-count">每侧受罚人数</label>' +
+          '<input id="cfg-penalty-count" type="number" inputmode="numeric" min="1" max="12" step="1" data-config="penaltyCount" value="' + esc(cfg.penaltyCount) + '"></div>';
+      } else {
+        pkFields += '<div class="field"><label for="cfg-penalty-percent">每侧受罚百分比（%）<span class="hint"> 向上取整</span></label>' +
+          '<input id="cfg-penalty-percent" type="number" inputmode="decimal" min="1" max="100" step="1" data-config="penaltyPercent" value="' + esc(cfg.penaltyPercent) + '"></div>';
+      }
+      pkFields += '<div class="field"><label for="cfg-tie">同分处理（受罚边界）</label>' +
+        '<select id="cfg-tie" data-config="tieMode">' +
+        [['all', '同分全部受罚（默认）'], ['none', '同分都不受罚'], ['random', '随机抽取剩余名额']]
+          .map(o => '<option value="' + o[0] + '"' + (cfg.tieMode === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+        '</select></div>';
+    }
+    if (cfg.pkMode === 'below-threshold' || cfg.pkMode === 'both-threshold') {
+      pkFields += '<div class="field"><label for="cfg-low-th">低分阈值<span class="hint"> 有效分严格低于此值受罚</span></label>' +
+        '<input id="cfg-low-th" type="number" inputmode="decimal" min="0" max="100" step="1" data-config="lowThreshold" value="' + esc(cfg.lowThreshold) + '"></div>';
+    }
+    if (cfg.pkMode === 'above-threshold' || cfg.pkMode === 'both-threshold') {
+      pkFields += '<div class="field"><label for="cfg-high-th">高分阈值<span class="hint"> 有效分严格高于此值受罚</span></label>' +
+        '<input id="cfg-high-th" type="number" inputmode="decimal" min="0" max="100" step="1" data-config="highThreshold" value="' + esc(cfg.highThreshold) + '"></div>';
+    }
+
+    return '<h2 class="section-title">新对局</h2>' +
+      '<p class="section-sub">同一台手机轮流玩 · 已选 ' + ui.selectedPlayerIds.length + ' 人（2～12 人）</p>' +
+      (ui.lastSavedSummary ? '<div class="card"><h3>✅ 上一局已保存</h3><p class="muted">' + esc(ui.lastSavedSummary) + '</p><p class="muted small">配置与玩家已保留，可直接开始下一轮。</p></div>' : '') +
+      '<section class="card"><h3>选择玩家</h3>' +
+      (activePlayers.length ? '<div class="chip-grid">' + chips + '</div>' : '<p class="empty">还没有启用的玩家，请先到「玩家」页添加。</p>') +
+      '</section>' +
+      '<section class="card"><h3>抽歌设置</h3>' +
+      '<div class="field"><span class="field-label">每人歌曲数</span><div class="segmented" role="group" aria-label="每人歌曲数">' + perButtons + '</div></div>' +
+      '<div class="field"><span class="field-label">抽歌方式</span><div class="segmented" role="group" aria-label="抽歌方式">' +
+      '<button type="button" data-action="set-draw-mode" data-value="independent" class="' + (cfg.drawMode === 'independent' ? 'is-active' : '') + '">每人独立抽歌</button>' +
+      '<button type="button" data-action="set-draw-mode" data-value="same" class="' + (cfg.drawMode === 'same' ? 'is-active' : '') + '">全员同曲</button></div>' +
+      '<p class="hint muted small">' + (cfg.drawMode === 'same'
+        ? '全员同曲按所有玩家难度范围的交集抽歌；交集内没歌会明确报错，不会偷偷放宽。'
+        : '独立抽歌时，每人按自己的难度范围抽。') + '</p></div>' +
+      '<div class="field"><label for="cfg-language">歌曲语言</label><select id="cfg-language" data-config="language">' +
+      [['all', '全部语言'], ['zh', '中文'], ['en', '英文'], ['ja', '日语']]
+        .map(o => '<option value="' + o[0] + '"' + (cfg.language === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+      '</select></div>' +
+      '<div class="switch-row"><span class="switch-label" id="avoid-label">避开最近 3 局唱过的歌</span>' +
+      '<span class="switch"><input type="checkbox" data-config="avoidRecent" aria-labelledby="avoid-label"' + (cfg.avoidRecent ? ' checked' : '') + '><span class="track"></span></span></div>' +
+      '</section>' +
+      '<section class="card"><h3>PK 与惩罚规则</h3>' +
+      '<div class="field"><label for="cfg-pk">受罚判定方式</label><select id="cfg-pk" data-config="pkMode">' +
+      pkModeOptions().map(o => '<option value="' + o[0] + '"' + (cfg.pkMode === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+      '</select></div>' + pkFields +
+      '<div class="field"><label for="cfg-base-level">基础惩罚等级</label><select id="cfg-base-level" data-config="baseLevel">' +
+      [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (cfg.baseLevel === n ? ' selected' : '') + '>Lv.' + n + '</option>').join('') +
+      '</select></div></section>' +
+      '<section class="card"><h3>连续受罚减免</h3>' +
+      '<div class="rule-box"><p>看本局之前的连续受罚次数：连罚越多，本次等级越低，连罚够多直接免罚。默认：连罚 2 次降 1 级、3 次降 2 级、4 次免罚。</p></div>' +
+      '<div class="field" style="margin-top:12px"><label for="cfg-mercy-mode">减免模式</label><select id="cfg-mercy-mode" data-config="mercy.mode">' +
+      [['progressive', '递进（先降级，后免罚）'], ['reduce-only', '只降级，不免罚'], ['exempt-only', '只免罚，不降级'], ['off', '关闭']]
+        .map(o => '<option value="' + o[0] + '"' + (cfg.mercy.mode === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+      '</select></div>' +
+      '<div class="grid-2">' +
+      '<div class="field"><label for="cfg-mercy-start">降级起始连罚次数</label><input id="cfg-mercy-start" type="number" inputmode="numeric" min="1" step="1" data-config="mercy.startStreak" value="' + esc(cfg.mercy.startStreak) + '"></div>' +
+      '<div class="field"><label for="cfg-mercy-exempt">免罚连罚次数</label><input id="cfg-mercy-exempt" type="number" inputmode="numeric" min="2" step="1" data-config="mercy.exemptStreak" value="' + esc(cfg.mercy.exemptStreak) + '"></div>' +
+      '</div></section>' +
+      '<section class="card"><h3>多次未受罚 · 风险加成</h3>' +
+      '<div class="rule-box"><p>连续多局未受罚会降低受罚门槛（更容易被选中）：判定用的有效分，低分侧 = 平均分 − 风险分，高分侧 = 平均分 + 风险分。默认连安 3 局起，每多 1 局 +2 分风险，上限 10 分。实际平均分与胜负不受影响。</p></div>' +
+      '<div class="switch-row" style="margin-top:8px"><span class="switch-label" id="risk-label">启用风险加成</span>' +
+      '<span class="switch"><input type="checkbox" data-config="risk.enabled" aria-labelledby="risk-label"' + (cfg.risk.enabled ? ' checked' : '') + '><span class="track"></span></span></div>' +
+      '<div class="grid-3">' +
+      '<div class="field"><label for="cfg-risk-trigger">触发连安局数</label><input id="cfg-risk-trigger" type="number" inputmode="numeric" min="1" step="1" data-config="risk.triggerStreak" value="' + esc(cfg.risk.triggerStreak) + '"></div>' +
+      '<div class="field"><label for="cfg-risk-step">每局步进分</label><input id="cfg-risk-step" type="number" inputmode="decimal" min="0" step="0.5" data-config="risk.step" value="' + esc(cfg.risk.step) + '"></div>' +
+      '<div class="field"><label for="cfg-risk-cap">风险上限分</label><input id="cfg-risk-cap" type="number" inputmode="decimal" min="0" step="0.5" data-config="risk.cap" value="' + esc(cfg.risk.cap) + '"></div>' +
+      '</div></section>' +
+      (ui.setupError ? '<p class="error-text" role="alert">' + esc(ui.setupError) + '</p>' : '') +
+      '<button type="button" class="btn btn-primary btn-block" data-action="start-match">🎤 开始抽歌</button>';
+  }
+
+  function startMatch() {
+    const cfg = clone(ui.setupConfig);
+    const players = ui.selectedPlayerIds.map(playerById).filter(p => p && p.active !== false);
+    const validation = Core.validateMatchConfig(cfg, players.length);
+    if (!validation.ok) { ui.setupError = validation.errors.join('；'); render(); return; }
+    const drawn = Core.drawSongs({
+      songs: state.songs, players, songsPerPlayer: cfg.songsPerPlayer,
+      mode: cfg.drawMode, language: cfg.language, avoidRecent: cfg.avoidRecent,
+      recentSongIds: recentSongIds()
+    });
+    if (!drawn.ok) { ui.setupError = drawn.error; render(); return; }
+    ui.setupError = '';
+    ui.lastSavedSummary = '';
+    draft = {
+      phase: 'playing',
+      config: cfg,
+      playerIds: players.map(p => p.id),
+      assignments: drawn.assignments.map(a => ({
+        playerId: a.playerId, songIds: a.songIds,
+        scores: a.songIds.map(() => '')
+      })),
+      preview: null,
+      settled: false,
+      createdAt: new Date().toISOString()
+    };
+    state.lastConfig = clone(cfg);
+    state.selectedPlayerIds = ui.selectedPlayerIds.slice();
+    saveState(); saveDraft(); render();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- match: playing ---------- */
+  function filledCount() {
+    let filled = 0, total = 0;
+    draft.assignments.forEach(a => a.scores.forEach(v => {
+      total++;
+      if (Core.validateScore(v).ok) filled++;
+    }));
+    return { filled, total };
+  }
+  function renderPlaying() {
+    const cfg = draft.config;
+    const { filled, total } = filledCount();
+    const cards = draft.assignments.map((a, pi) => {
+      const player = playerById(a.playerId) || { name: '已删除玩家', color: '#888' };
+      const validScores = a.scores.map(v => Core.validateScore(v)).filter(v => v.ok).map(v => v.value);
+      const avgText = validScores.length ? fmt(Core.average(validScores)) : '—';
+      const avgLabel = validScores.length === a.scores.length ? '平均分' : '已填平均（' + validScores.length + '/' + a.scores.length + '）';
+      const rows = a.songIds.map((songId, si) => {
+        const song = songById(songId) || { title: '（歌曲已删除）', artist: '', difficulty: 3, language: 'zh' };
+        return '<div class="score-row"><div class="score-song">' +
+          '<div class="list-title">' + esc(song.title) + '</div>' +
+          '<div class="list-sub">' + esc(song.artist) + ' · ' + langName(song.language) +
+          ' <span class="stars" aria-label="难度 ' + song.difficulty + ' 星">' + stars(song.difficulty) + '</span></div></div>' +
+          (cfg.drawMode === 'independent'
+            ? '<button type="button" class="btn btn-secondary btn-sm" data-action="redraw-slot" data-player="' + pi + '" data-song="' + si + '" aria-label="重抽 ' + esc(player.name) + ' 的第 ' + (si + 1) + ' 首歌">重抽</button>'
+            : '') +
+          '<input class="score-input" type="number" inputmode="decimal" min="0" max="100" step="0.1" ' +
+          'data-score-player="' + pi + '" data-score-song="' + si + '" value="' + esc(a.scores[si]) + '" ' +
+          'aria-label="' + esc(player.name) + '《' + esc(song.title) + '》分数，0 到 100" placeholder="分数">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-action="skip-song" data-player="' + pi + '" data-song="' + si + '" aria-label="' + esc(player.name) + ' 弃唱记 0 分">弃唱</button>' +
+          '</div>';
+      }).join('');
+      return '<section class="card"><div class="player-head">' + avatar(player) +
+        '<strong>' + esc(player.name) + '</strong>' +
+        '<span class="avg"><strong data-avg="' + pi + '">' + avgText + '</strong><span data-avg-label="' + pi + '">' + avgLabel + '</span></span></div>' +
+        rows + '</section>';
+    }).join('');
+
+    return '<h2 class="section-title">演唱与录分</h2>' +
+      '<p class="section-sub">' + (cfg.drawMode === 'same' ? '全员同曲' : '每人独立抽歌') +
+      ' · 每人 ' + cfg.songsPerPlayer + ' 首 · 手动录入 KTV 分数（0～100，一位小数），弃唱记 0 分。进度自动保存。</p>' +
+      '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + filled + '" aria-label="录分进度">' +
+      '<div data-progress-bar style="width:' + (total ? filled / total * 100 : 0) + '%"></div></div>' +
+      '<p class="muted small" data-progress-text>已录入 ' + filled + ' / ' + total + ' 首</p>' +
+      cards +
+      (ui.playingError ? '<p class="error-text" role="alert">' + esc(ui.playingError) + '</p>' : '') +
+      '<div class="btn-row">' +
+      (cfg.drawMode === 'same' ? '<button type="button" class="btn btn-secondary" data-action="redraw-all">整组重抽</button>' : '') +
+      '<button type="button" class="btn btn-secondary" data-action="discard-draft">放弃本局</button>' +
+      '<button type="button" class="btn btn-primary" data-action="preview-result">结算预览</button></div>';
+  }
+
+  function redrawSlot(pi, si) {
+    const assignment = draft.assignments[pi];
+    const player = playerById(assignment.playerId);
+    if (!player) return;
+    const pool = Core.songPool(state.songs, {
+      language: draft.config.language,
+      minDifficulty: player.minDifficulty, maxDifficulty: player.maxDifficulty
+    });
+    const currentId = assignment.songIds[si];
+    const usedElsewhere = new Set();
+    draft.assignments.forEach((a, i) => a.songIds.forEach((id, j) => {
+      if (!(i === pi && j === si)) usedElsewhere.add(id);
+    }));
+    const recent = new Set(recentSongIds());
+    let candidates = pool.filter(s => s.id !== currentId && !usedElsewhere.has(s.id) && !(draft.config.avoidRecent && recent.has(s.id)));
+    if (!candidates.length) candidates = pool.filter(s => s.id !== currentId && !usedElsewhere.has(s.id));
+    if (!candidates.length) candidates = pool.filter(s => s.id !== currentId);
+    if (!candidates.length) { toast('没有可替换的歌曲了'); return; }
+    assignment.songIds[si] = Core.pickRandom(candidates).id;
+    assignment.scores[si] = '';
+    draft.preview = null;
+    saveDraft(); render();
+  }
+  function redrawAll() {
+    const players = draft.playerIds.map(playerById).filter(Boolean);
+    const currentIds = draft.assignments[0] ? draft.assignments[0].songIds.slice() : [];
+    let result = null;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      result = Core.drawSongs({
+        songs: state.songs, players, songsPerPlayer: draft.config.songsPerPlayer,
+        mode: 'same', language: draft.config.language, avoidRecent: true,
+        recentSongIds: recentSongIds().concat(currentIds)
+      });
+      if (!result.ok) break;
+      const newIds = result.assignments[0].songIds;
+      if (newIds.join() !== currentIds.join()) break;
+    }
+    if (!result || !result.ok) { toast(result ? result.error : '重抽失败'); return; }
+    draft.assignments = result.assignments.map(a => ({
+      playerId: a.playerId, songIds: a.songIds, scores: a.songIds.map(() => '')
+    }));
+    draft.preview = null;
+    saveDraft(); render();
+  }
+
+  /* ---------- match: preview / settlement ---------- */
+  function buildPreview() {
+    const st = stats();
+    const inputs = draft.assignments.map(a => {
+      const scores = a.scores.map(v => Core.validateScore(v).value);
+      const s = st[a.playerId] || { penaltyStreak: 0, safeStreak: 0 };
+      return {
+        playerId: a.playerId, scores, average: Core.average(scores),
+        priorPenaltyStreak: s.penaltyStreak, priorSafeStreak: s.safeStreak
+      };
+    });
+    const outcome = Core.determinePenalties(inputs, draft.config);
+    const players = outcome.players.map(p => {
+      const input = inputs.find(i => i.playerId === p.playerId);
+      let penaltyInfo = null;
+      if (p.penalized) {
+        const chosen = Core.choosePenalty(state.penalties, p.finalLevel);
+        if (chosen) {
+          penaltyInfo = {
+            penaltyId: chosen.penalty.id, text: chosen.penalty.text,
+            category: chosen.penalty.category || '',
+            requestedLevel: chosen.requestedLevel, actualLevel: chosen.actualLevel,
+            fallback: chosen.fallback
+          };
+        }
+      }
+      return Object.assign({}, p, { scores: input.scores, penalty: penaltyInfo });
+    });
+    return { players, winners: outcome.winners, tieEvents: outcome.tieEvents };
+  }
+
+  function previewToResult() {
+    // Validate every score before settlement.
+    for (const a of draft.assignments) {
+      const player = playerById(a.playerId);
+      for (let i = 0; i < a.scores.length; i++) {
+        const v = Core.validateScore(a.scores[i]);
+        if (!v.ok) {
+          ui.playingError = '玩家「' + (player ? player.name : '?') + '」第 ' + (i + 1) + ' 首歌' + v.error + '，请补齐后再结算。';
+          render();
+          return;
+        }
+      }
+    }
+    ui.playingError = '';
+    draft.preview = buildPreview();
+    draft.phase = 'preview';
+    saveDraft(); render();
+    window.scrollTo(0, 0);
+  }
+
+  function resultCard(p, opts) {
+    const player = (opts && opts.useSnapshot && p.playerName)
+      ? { name: p.playerName, color: p.playerColor || '#888' }
+      : (playerById(p.playerId) || { name: p.playerName || '已删除玩家', color: p.playerColor || '#888' });
+    const isWinner = opts && opts.winners && opts.winners.includes(p.playerId);
+    const cls = p.penalized ? ' is-penalized' : (p.exempt ? ' is-exempt' : '');
+    let status = '<span class="badge badge-ok">安全</span>';
+    if (p.penalized) status = '<span class="badge badge-danger">受罚 Lv.' + (p.penalty ? p.penalty.actualLevel : p.finalLevel) + '</span>';
+    else if (p.exempt) status = '<span class="badge badge-ok">免罚</span>';
+    if (isWinner) status += '<span class="badge badge-accent">🏆 本局最高分</span>';
+
+    let penaltyHtml = '';
+    if (p.exempt) {
+      penaltyHtml = '<div class="penalty-box"><span class="badge badge-ok">连续受罚减免</span>' +
+        '<p class="penalty-text">本次免罚 🎉</p><p class="muted small">' + esc(p.mercyReason) + '</p></div>';
+    } else if (p.penalized) {
+      if (p.penalty) {
+        penaltyHtml = '<div class="penalty-box"><span class="badge badge-danger">Lv.' + p.penalty.actualLevel + ' 惩罚</span>' +
+          (p.penalty.category ? '<span class="badge">' + esc(p.penalty.category) + '</span>' : '') +
+          '<p class="penalty-text">' + esc(p.penalty.text) + '</p>' +
+          (p.penalty.fallback ? '<p class="muted small">Lv.' + p.penalty.requestedLevel + ' 没有启用的惩罚，已改抽 Lv.' + p.penalty.actualLevel + '。</p>' : '') +
+          (p.mercyReason ? '<p class="muted small">' + esc(p.mercyReason) + '</p>' : '') +
+          (opts && opts.allowRedrawPenalty
+            ? '<button type="button" class="btn btn-secondary btn-sm" data-action="redraw-penalty" data-player-id="' + esc(p.playerId) + '">换一个惩罚</button>'
+            : '') +
+          '</div>';
+      } else {
+        penaltyHtml = '<div class="penalty-box"><p class="penalty-text">惩罚库为空</p>' +
+          '<p class="muted small">没有启用的惩罚可抽，请到「惩罚」页添加或启用。</p></div>';
+      }
+    }
+
+    return '<section class="card result-card' + cls + '"><div class="player-head">' + avatar(player) +
+      '<strong>' + esc(player.name) + '</strong>' + status +
+      '<span class="avg"><strong>' + fmt(p.average) + '</strong><span>实际平均分</span></span></div>' +
+      '<div class="kv">' +
+      '<span>各首分数 <b>' + (p.scores || []).map(fmt).join(' / ') + '</b></span>' +
+      '<span>连安 <b>' + p.priorSafeStreak + ' 局</b></span>' +
+      '<span>风险分 <b>' + fmt(p.riskPoints) + '</b></span>' +
+      '<span>低分侧有效分 <b>' + fmt(p.lowEffective) + '</b></span>' +
+      '<span>高分侧有效分 <b>' + fmt(p.highEffective) + '</b></span>' +
+      '<span>此前连罚 <b>' + p.priorPenaltyStreak + ' 次</b></span></div>' +
+      (p.reasons && p.reasons.length ? '<p class="muted small" style="margin-top:8px">判定：' + esc(p.reasons.join('；')) + '</p>' : '') +
+      penaltyHtml + '</section>';
+  }
+
+  function renderPreview() {
+    const preview = draft.preview;
+    const winnerNames = preview.winners.map(id => {
+      const p = playerById(id); return p ? p.name : '?';
+    }).join('、');
+    const tieHtml = preview.tieEvents && preview.tieEvents.length
+      ? '<div class="warn">同分处理：' + preview.tieEvents.map(t => {
+          const names = ids => ids.map(id => { const p = playerById(id); return p ? p.name : '?'; }).join('、');
+          if (t.mode === 'all') return '边界同分（' + fmt(Math.abs(t.score)) + '）的 ' + esc(names(t.tiedPlayerIds)) + ' 全部受罚';
+          if (t.mode === 'none') return '边界同分（' + fmt(Math.abs(t.score)) + '）的 ' + esc(names(t.tiedPlayerIds)) + ' 都不受罚';
+          return '边界同分（' + fmt(Math.abs(t.score)) + '）中随机抽中 ' + esc(names(t.selectedPlayerIds)) + ' 受罚';
+        }).join('；') + '。</div>'
+      : '';
+    return '<h2 class="section-title">结算预览</h2>' +
+      '<p class="section-sub">🏆 本局最高分：' + esc(winnerNames) + '。确认后写入历史并更新连胜统计，确认前可返回改分。</p>' +
+      tieHtml +
+      preview.players.map(p => resultCard(p, { winners: preview.winners, allowRedrawPenalty: true })).join('') +
+      '<div class="btn-row">' +
+      '<button type="button" class="btn btn-secondary" data-action="back-to-scoring">返回改分</button>' +
+      '<button type="button" class="btn btn-primary" data-action="confirm-settlement"' + (ui.confirming ? ' disabled' : '') + '>确认保存本局</button></div>';
+  }
+
+  async function confirmSettlement() {
+    if (ui.confirming || !draft || draft.settled || draft.phase !== 'preview') return;
+    ui.confirming = true;
+    render();
+    try {
+      const preview = draft.preview;
+      const record = {
+        id: Core.makeId('match'),
+        createdAt: new Date().toISOString(),
+        config: clone(draft.config),
+        winners: preview.winners.slice(),
+        tieEvents: clone(preview.tieEvents || []),
+        assignments: draft.assignments.map(a => ({
+          playerId: a.playerId,
+          songIds: a.songIds.slice(),
+          songs: a.songIds.map(id => {
+            const s = songById(id);
+            return s ? { id: s.id, title: s.title, artist: s.artist, difficulty: s.difficulty, language: s.language }
+                     : { id, title: '（歌曲已删除）', artist: '', difficulty: 3, language: 'zh' };
+          })
+        })),
+        results: preview.players.map(p => {
+          const player = playerById(p.playerId);
+          return {
+            playerId: p.playerId,
+            playerName: player ? player.name : '已删除玩家',
+            playerColor: player ? player.color : '#888',
+            scores: p.scores.slice(),
+            average: p.average,
+            priorPenaltyStreak: p.priorPenaltyStreak,
+            priorSafeStreak: p.priorSafeStreak,
+            riskPoints: p.riskPoints,
+            lowEffective: p.lowEffective,
+            highEffective: p.highEffective,
+            selected: p.selected, exempt: p.exempt, penalized: p.penalized,
+            reasons: p.reasons.slice(), mercyReason: p.mercyReason,
+            baseLevel: p.baseLevel, finalLevel: p.finalLevel,
+            penalty: p.penalty ? clone(p.penalty) : null
+          };
+        })
+      };
+      draft.settled = true;
+      state.history.push(record);
+      state.lastConfig = clone(draft.config);
+      state.selectedPlayerIds = draft.playerIds.slice();
+      ui.setupConfig = clone(draft.config);
+      ui.selectedPlayerIds = draft.playerIds.slice();
+      const penalizedNames = record.results.filter(r => r.penalized).map(r => r.playerName);
+      const exemptNames = record.results.filter(r => r.exempt).map(r => r.playerName);
+      ui.lastSavedSummary = '受罚：' + (penalizedNames.join('、') || '无人') +
+        (exemptNames.length ? '；免罚：' + exemptNames.join('、') : '') + '。';
+      draft = null;
+      await saveStateNow();
+      await DB.remove('draft');
+      toast('本局已保存到历史');
+    } finally {
+      ui.confirming = false;
+      render();
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function renderMatch() {
+    if (draft && draft.phase === 'playing') return renderPlaying();
+    if (draft && draft.phase === 'preview' && draft.preview) return renderPreview();
+    return renderSetup();
+  }
+
+  /* ---------- players ---------- */
+  function blankPlayerForm() {
+    return { id: null, name: '', color: Data.PLAYER_COLORS[state.players.length % Data.PLAYER_COLORS.length], minDifficulty: 1, maxDifficulty: 5, active: true };
+  }
+  function renderPlayers() {
+    const f = ui.playerForm || blankPlayerForm();
+    const st = stats();
+    const diffOptions = (selected) => [1, 2, 3, 4, 5].map(n =>
+      '<option value="' + n + '"' + (Number(selected) === n ? ' selected' : '') + '>' + n + ' 星</option>').join('');
+    const form = '<section class="card"><h3>' + (f.id ? '编辑玩家' : '添加玩家') + '</h3>' +
+      '<div class="field"><label for="player-name">名字</label>' +
+      '<input id="player-name" type="text" maxlength="20" value="' + esc(f.name) + '" placeholder="例如：阿明" autocomplete="off"></div>' +
+      '<div class="grid-3">' +
+      '<div class="field"><label for="player-color">代表色</label><input id="player-color" type="color" value="' + esc(f.color) + '"></div>' +
+      '<div class="field"><label for="player-min">难度下限</label><select id="player-min">' + diffOptions(f.minDifficulty) + '</select></div>' +
+      '<div class="field"><label for="player-max">难度上限</label><select id="player-max">' + diffOptions(f.maxDifficulty) + '</select></div></div>' +
+      '<div class="switch-row"><span class="switch-label" id="player-active-label">启用（可参加对局）</span>' +
+      '<span class="switch"><input id="player-active" type="checkbox" aria-labelledby="player-active-label"' + (f.active ? ' checked' : '') + '><span class="track"></span></span></div>' +
+      '<div class="btn-row" style="margin-top:10px">' +
+      (f.id ? '<button type="button" class="btn btn-secondary" data-action="cancel-player-edit">取消编辑</button>' : '') +
+      '<button type="button" class="btn btn-primary" data-action="save-player">' + (f.id ? '保存修改' : '添加玩家') + '</button></div></section>';
+
+    const list = state.players.map(p => {
+      const s = st[p.id] || {};
+      const streakText = s.penaltyStreak > 0 ? '当前连罚 ' + s.penaltyStreak + ' 次'
+        : (s.safeStreak > 0 ? '当前连安 ' + s.safeStreak + ' 局' : '暂无连胜');
+      return '<div class="list-item">' + avatar(p) + '<div class="list-main">' +
+        '<div class="list-title">' + esc(p.name) + (p.active === false ? ' <span class="badge">已停用</span>' : '') + '</div>' +
+        '<div class="list-sub">难度 ' + p.minDifficulty + '～' + p.maxDifficulty + ' 星 · ' + streakText + '</div>' +
+        '<div class="list-sub">共 ' + (s.matches || 0) + ' 局 · ' + (s.songs || 0) + ' 首 · 平均分 ' + fmt(s.overallAverage) +
+        ' · 最佳局均 ' + fmt(s.bestMatchAverage) + ' · 最差局均 ' + fmt(s.worstMatchAverage) + '</div>' +
+        '<div class="list-sub">🏆 胜 ' + (s.wins || 0) + ' · 受罚 ' + (s.penalties || 0) + ' · 免罚 ' + (s.exemptions || 0) +
+        ' · 最高连罚 ' + (s.maxPenaltyStreak || 0) + ' · 最高连安 ' + (s.maxSafeStreak || 0) + '</div></div>' +
+        '<button type="button" class="btn btn-secondary btn-sm" data-action="edit-player" data-id="' + esc(p.id) + '">编辑</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-action="delete-player" data-id="' + esc(p.id) + '" aria-label="删除玩家 ' + esc(p.name) + '">删除</button></div>';
+    }).join('');
+
+    return '<h2 class="section-title">玩家</h2><p class="section-sub">每位玩家可设置自己的抽歌难度范围；统计与连胜由历史对局自动推导。</p>' +
+      form + '<section class="card"><h3>全部玩家（' + state.players.length + '）</h3>' +
+      (list || '<p class="empty">暂无玩家</p>') + '</section>';
+  }
+  function savePlayer() {
+    const f = ui.playerForm || blankPlayerForm();
+    const name = document.getElementById('player-name').value.trim();
+    const color = document.getElementById('player-color').value;
+    let minD = Number(document.getElementById('player-min').value);
+    let maxD = Number(document.getElementById('player-max').value);
+    const active = document.getElementById('player-active').checked;
+    if (!name) { toast('玩家名字不能为空'); return; }
+    if (state.players.some(p => p.id !== f.id && p.name.trim().toLowerCase() === name.toLowerCase())) {
+      toast('已有同名玩家，换个名字吧'); return;
+    }
+    if (minD > maxD) { const t = minD; minD = maxD; maxD = t; }
+    if (f.id) {
+      const p = playerById(f.id);
+      if (p) Object.assign(p, { name, color, minDifficulty: minD, maxDifficulty: maxD, active });
+      toast('玩家已更新');
+    } else {
+      const p = { id: Core.makeId('player'), name, color, minDifficulty: minD, maxDifficulty: maxD, active };
+      state.players.push(p);
+      if (active && ui.selectedPlayerIds.length < 12) ui.selectedPlayerIds.push(p.id);
+      toast('玩家已添加');
+    }
+    ui.playerForm = null;
+    ui.selectedPlayerIds = ui.selectedPlayerIds.filter(id => { const p = playerById(id); return p && p.active !== false; });
+    saveState(); render();
+  }
+  async function deletePlayer(id) {
+    const p = playerById(id);
+    if (!p) return;
+    if (draft && draft.playerIds.includes(id)) { toast('该玩家正在对局中，先结束或放弃本局'); return; }
+    const ok = await confirmDialog('删除玩家', '确定删除「' + p.name + '」吗？历史对局中的记录会保留。', '删除');
+    if (!ok) return;
+    state.players = state.players.filter(x => x.id !== id);
+    ui.selectedPlayerIds = ui.selectedPlayerIds.filter(x => x !== id);
+    if (ui.playerForm && ui.playerForm.id === id) ui.playerForm = null;
+    saveState(); render(); toast('玩家已删除');
+  }
+
+  /* ---------- songs ---------- */
+  function blankSongForm() {
+    return { id: null, title: '', artist: '', difficulty: 3, language: 'zh', tags: '', enabled: true };
+  }
+  function filteredSongs() {
+    const q = ui.songSearch.trim().toLowerCase();
+    return state.songs.filter(s =>
+      (ui.songLang === 'all' || s.language === ui.songLang) &&
+      (ui.songDiff === 'all' || s.difficulty === Number(ui.songDiff)) &&
+      (!q || (s.title + ' ' + s.artist + ' ' + (s.tags || []).join(' ')).toLowerCase().includes(q))
+    );
+  }
+  function renderSongs() {
+    const f = ui.songForm || blankSongForm();
+    const songs = filteredSongs();
+    const shown = songs.slice(0, 200);
+    const counts = { zh: 0, en: 0, ja: 0 };
+    state.songs.forEach(s => { if (counts[s.language] !== undefined) counts[s.language]++; });
+    const form = '<section class="card"><h3>' + (f.id ? '编辑歌曲' : '添加歌曲') + '</h3>' +
+      '<div class="grid-2">' +
+      '<div class="field"><label for="song-title">歌名</label><input id="song-title" type="text" maxlength="80" value="' + esc(f.title) + '" autocomplete="off"></div>' +
+      '<div class="field"><label for="song-artist">歌手</label><input id="song-artist" type="text" maxlength="60" value="' + esc(f.artist) + '" autocomplete="off"></div></div>' +
+      '<div class="grid-3">' +
+      '<div class="field"><label for="song-difficulty">难度</label><select id="song-difficulty">' +
+      [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (Number(f.difficulty) === n ? ' selected' : '') + '>' + n + ' 星</option>').join('') + '</select></div>' +
+      '<div class="field"><label for="song-language">语言</label><select id="song-language">' +
+      [['zh', '中文'], ['en', '英文'], ['ja', '日语']].map(o => '<option value="' + o[0] + '"' + (f.language === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label for="song-tags">标签<span class="hint"> 用 ; 分隔</span></label><input id="song-tags" type="text" value="' + esc(Array.isArray(f.tags) ? f.tags.join(';') : f.tags) + '" placeholder="流行;抒情"></div></div>' +
+      '<div class="switch-row"><span class="switch-label" id="song-enabled-label">启用（可被抽中）</span>' +
+      '<span class="switch"><input id="song-enabled" type="checkbox" aria-labelledby="song-enabled-label"' + (f.enabled !== false ? ' checked' : '') + '><span class="track"></span></span></div>' +
+      '<div class="btn-row" style="margin-top:10px">' +
+      (f.id ? '<button type="button" class="btn btn-secondary" data-action="cancel-song-edit">取消编辑</button>' : '') +
+      '<button type="button" class="btn btn-primary" data-action="save-song">' + (f.id ? '保存修改' : '添加歌曲') + '</button></div></section>';
+
+    const io = '<section class="card"><h3>CSV 导入 / 导出</h3>' +
+      '<p class="muted small">格式：title,artist,difficulty,language,tags,enabled。导入时按歌名+歌手去重，重复与出错行会汇总报告。</p>' +
+      '<div class="btn-row">' +
+      '<label class="btn btn-secondary" for="csv-file">导入 CSV</label>' +
+      '<input id="csv-file" type="file" accept=".csv,text/csv" hidden>' +
+      '<button type="button" class="btn btn-secondary" data-action="export-csv">导出 CSV</button>' +
+      '<button type="button" class="btn btn-secondary" data-action="download-sample-csv">下载示例 CSV</button></div>' +
+      (ui.importReport ? '<p class="muted small" style="margin-top:10px">' + esc(ui.importReport) + '</p>' : '') +
+      '</section>';
+
+    const list = shown.map(s =>
+      '<div class="list-item"><div class="list-main">' +
+      '<div class="list-title">' + esc(s.title) + (s.enabled === false ? ' <span class="badge">已禁用</span>' : '') + '</div>' +
+      '<div class="list-sub">' + esc(s.artist) + ' · ' + langName(s.language) +
+      ' <span class="stars" aria-label="难度 ' + s.difficulty + ' 星">' + stars(s.difficulty) + '</span>' +
+      ((s.tags || []).length ? ' · ' + esc(s.tags.join(' / ')) : '') + '</div></div>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-song" data-id="' + esc(s.id) + '">' + (s.enabled === false ? '启用' : '禁用') + '</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-action="edit-song" data-id="' + esc(s.id) + '">编辑</button>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-action="delete-song" data-id="' + esc(s.id) + '" aria-label="删除歌曲 ' + esc(s.title) + '">删除</button></div>'
+    ).join('');
+
+    return '<h2 class="section-title">歌曲库</h2>' +
+      '<p class="section-sub">共 ' + state.songs.length + ' 首（中文 ' + counts.zh + ' · 英文 ' + counts.en + ' · 日语 ' + counts.ja + '），只存歌名等信息，无歌词无音频。</p>' +
+      form + io +
+      '<div class="toolbar">' +
+      '<input type="search" id="song-search" placeholder="搜索歌名 / 歌手 / 标签" value="' + esc(ui.songSearch) + '" aria-label="搜索歌曲">' +
+      '<select id="song-filter-lang" aria-label="按语言筛选">' +
+      [['all', '全部语言'], ['zh', '中文'], ['en', '英文'], ['ja', '日语']].map(o => '<option value="' + o[0] + '"' + (ui.songLang === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>' +
+      '<select id="song-filter-diff" aria-label="按难度筛选"><option value="all"' + (ui.songDiff === 'all' ? ' selected' : '') + '>全部难度</option>' +
+      [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (ui.songDiff === String(n) ? ' selected' : '') + '>' + n + ' 星</option>').join('') + '</select></div>' +
+      '<section class="card"><h3>歌曲列表（' + songs.length + '）</h3>' +
+      (list || '<p class="empty">没有符合条件的歌曲</p>') +
+      (songs.length > shown.length ? '<p class="muted small">仅显示前 ' + shown.length + ' 首，请用搜索缩小范围。</p>' : '') +
+      '</section>';
+  }
+  function saveSong() {
+    const f = ui.songForm || blankSongForm();
+    const title = document.getElementById('song-title').value.trim();
+    const artist = document.getElementById('song-artist').value.trim();
+    if (!title) { toast('歌名不能为空'); return; }
+    const song = {
+      id: f.id || Core.makeId('song'), title, artist,
+      difficulty: Number(document.getElementById('song-difficulty').value),
+      language: document.getElementById('song-language').value,
+      tags: Core.splitTags(document.getElementById('song-tags').value),
+      enabled: document.getElementById('song-enabled').checked
+    };
+    const dup = state.songs.some(s => s.id !== song.id && Core.songKey(s) === Core.songKey(song));
+    if (dup) { toast('曲库里已有同名同歌手的歌曲'); return; }
+    if (f.id) {
+      const idx = state.songs.findIndex(s => s.id === f.id);
+      if (idx >= 0) state.songs[idx] = Object.assign({}, state.songs[idx], song);
+      toast('歌曲已更新');
+    } else {
+      state.songs.push(song);
+      toast('歌曲已添加');
+    }
+    ui.songForm = null;
+    saveState(); render();
+  }
+  async function importCSVFile(file) {
+    const text = await readFileText(file);
+    const parsed = Core.parseSongsCSV(text);
+    const { added, skipped } = Core.dedupeSongs(state.songs, parsed.songs);
+    added.forEach(s => state.songs.push(Object.assign({ id: Core.makeId('song') }, s)));
+    const errText = parsed.errors.length
+      ? '；出错 ' + parsed.errors.length + ' 行（' + parsed.errors.slice(0, 5).map(e => '第' + e.line + '行 ' + e.message).join('；') + (parsed.errors.length > 5 ? '…' : '') + '）'
+      : '';
+    ui.importReport = '导入完成：新增 ' + added.length + ' 首，跳过重复 ' + skipped.length + ' 首' + errText + '。';
+    saveState(); render();
+    toast('CSV 导入完成');
+  }
+
+  /* ---------- penalties ---------- */
+  function blankPenaltyForm() {
+    return { id: null, text: '', level: 2, category: '', tags: '', enabled: true };
+  }
+  function renderPenalties() {
+    const f = ui.penaltyForm || blankPenaltyForm();
+    const list0 = state.penalties.filter(p => ui.penaltyLevel === 'all' || p.level === Number(ui.penaltyLevel));
+    const form = '<section class="card"><h3>' + (f.id ? '编辑惩罚' : '添加惩罚') + '</h3>' +
+      '<div class="field"><label for="penalty-text">惩罚内容</label>' +
+      '<input id="penalty-text" type="text" maxlength="120" value="' + esc(f.text) + '" placeholder="例如：模仿一种动物叫声" autocomplete="off"></div>' +
+      '<div class="grid-3">' +
+      '<div class="field"><label for="penalty-level">等级</label><select id="penalty-level">' +
+      [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (Number(f.level) === n ? ' selected' : '') + '>Lv.' + n + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label for="penalty-category">类别</label><input id="penalty-category" type="text" maxlength="20" value="' + esc(f.category || '') + '" placeholder="表演"></div>' +
+      '<div class="field"><label for="penalty-tags">标签<span class="hint"> 用 ; 分隔</span></label><input id="penalty-tags" type="text" value="' + esc(Array.isArray(f.tags) ? f.tags.join(';') : f.tags) + '"></div></div>' +
+      '<div class="switch-row"><span class="switch-label" id="penalty-enabled-label">启用（可被抽中）</span>' +
+      '<span class="switch"><input id="penalty-enabled" type="checkbox" aria-labelledby="penalty-enabled-label"' + (f.enabled !== false ? ' checked' : '') + '><span class="track"></span></span></div>' +
+      '<div class="btn-row" style="margin-top:10px">' +
+      (f.id ? '<button type="button" class="btn btn-secondary" data-action="cancel-penalty-edit">取消编辑</button>' : '') +
+      '<button type="button" class="btn btn-primary" data-action="save-penalty">' + (f.id ? '保存修改' : '添加惩罚') + '</button></div></section>';
+
+    const list = list0.map(p =>
+      '<div class="list-item"><div class="list-main">' +
+      '<div class="list-title">' + esc(p.text) + (p.enabled === false ? ' <span class="badge">已禁用</span>' : '') + '</div>' +
+      '<div class="list-sub"><span class="badge badge-accent">Lv.' + p.level + '</span>' +
+      (p.category ? '<span class="badge">' + esc(p.category) + '</span>' : '') +
+      ((p.tags || []).length ? esc(p.tags.join(' / ')) : '') + '</div></div>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-penalty" data-id="' + esc(p.id) + '">' + (p.enabled === false ? '启用' : '禁用') + '</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-action="edit-penalty" data-id="' + esc(p.id) + '">编辑</button>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-action="delete-penalty" data-id="' + esc(p.id) + '" aria-label="删除惩罚 ' + esc(p.text) + '">删除</button></div>'
+    ).join('');
+
+    return '<h2 class="section-title">惩罚库</h2>' +
+      '<p class="section-sub">Lv.1～Lv.5 多级惩罚，结算时按最终等级随机抽取；该等级无可用惩罚时自动改抽最接近的等级并注明。默认库为搞笑整蛊类，不含喝酒。</p>' +
+      form +
+      '<div class="toolbar"><select id="penalty-filter-level" aria-label="按等级筛选">' +
+      '<option value="all"' + (ui.penaltyLevel === 'all' ? ' selected' : '') + '>全部等级</option>' +
+      [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (ui.penaltyLevel === String(n) ? ' selected' : '') + '>Lv.' + n + '</option>').join('') +
+      '</select><button type="button" class="btn btn-secondary" data-action="test-penalty-draw">🎲 试抽一个</button></div>' +
+      '<section class="card"><h3>惩罚列表（' + list0.length + '）</h3>' +
+      (list || '<p class="empty">该等级暂无惩罚</p>') + '</section>';
+  }
+  function savePenalty() {
+    const f = ui.penaltyForm || blankPenaltyForm();
+    const text = document.getElementById('penalty-text').value.trim();
+    if (!text) { toast('惩罚内容不能为空'); return; }
+    const penalty = {
+      id: f.id || Core.makeId('penalty'), text,
+      level: Number(document.getElementById('penalty-level').value),
+      category: document.getElementById('penalty-category').value.trim(),
+      tags: Core.splitTags(document.getElementById('penalty-tags').value),
+      enabled: document.getElementById('penalty-enabled').checked
+    };
+    if (f.id) {
+      const idx = state.penalties.findIndex(p => p.id === f.id);
+      if (idx >= 0) state.penalties[idx] = Object.assign({}, state.penalties[idx], penalty);
+      toast('惩罚已更新');
+    } else {
+      state.penalties.push(penalty);
+      toast('惩罚已添加');
+    }
+    ui.penaltyForm = null;
+    saveState(); render();
+  }
+
+  /* ---------- history ---------- */
+  function pkModeLabel(m) {
+    const found = pkModeOptions().find(o => o[0] === m);
+    return found ? found[1] : m;
+  }
+  function renderHistory() {
+    const records = state.history.slice().reverse();
+    if (!records.length) {
+      return '<h2 class="section-title">历史对局</h2><p class="section-sub">结算保存后的对局会出现在这里。</p>' +
+        '<section class="card"><p class="empty">暂无历史对局，去「对局」页开一局吧 🎤</p></section>';
+    }
+    const cards = records.map(rec => {
+      const date = new Date(rec.createdAt);
+      const dateText = isNaN(date) ? rec.createdAt : date.toLocaleString('zh-CN', { hour12: false });
+      const winnerNames = (rec.winners || []).map(id => {
+        const r = (rec.results || []).find(x => x.playerId === id);
+        return r ? r.playerName : '?';
+      }).join('、');
+      const penalized = (rec.results || []).filter(r => r.penalized).map(r => r.playerName).join('、');
+      const detailResults = (rec.results || []).map(r => {
+        const assignment = (rec.assignments || []).find(a => a.playerId === r.playerId);
+        const songText = assignment && assignment.songs
+          ? assignment.songs.map((s, i) => '《' + esc(s.title) + '》' + fmt((r.scores || [])[i])).join(' · ')
+          : '';
+        return resultCard(r, { winners: rec.winners, useSnapshot: true }) +
+          (songText ? '<p class="muted small" style="margin:-6px 4px 14px">' + esc(r.playerName) + ' 演唱：' + songText + '</p>' : '');
+      }).join('');
+      return '<section class="card"><h3>' + esc(dateText) + '</h3>' +
+        '<div class="kv"><span>' + esc(pkModeLabel(rec.config && rec.config.pkMode)) + '</span>' +
+        '<span>' + (rec.config && rec.config.drawMode === 'same' ? '全员同曲' : '独立抽歌') + '</span>' +
+        '<span>每人 ' + (rec.config ? rec.config.songsPerPlayer : '?') + ' 首</span>' +
+        '<span>🏆 ' + esc(winnerNames || '—') + '</span>' +
+        '<span>受罚：' + esc(penalized || '无人') + '</span></div>' +
+        '<details class="history-detail"><summary>查看详情</summary><div style="margin-top:10px">' + detailResults + '</div></details>' +
+        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn btn-ghost btn-sm" data-action="delete-history" data-id="' + esc(rec.id) + '">删除本局记录</button></div>' +
+        '</section>';
+    }).join('');
+    return '<h2 class="section-title">历史对局</h2>' +
+      '<p class="section-sub">共 ' + records.length + ' 局。删除记录后，玩家统计与连胜会自动重新计算。</p>' + cards;
+  }
+
+  /* ---------- data ---------- */
+  function renderData() {
+    const mode = DB.storageMode();
+    const modeText = mode === 'indexeddb' ? 'IndexedDB（正常）'
+      : mode === 'localstorage' ? 'localStorage（IndexedDB 不可用，已降级）'
+      : mode === 'memory' ? '仅内存（浏览器存储不可用，刷新会丢失！）' : '检测中…';
+    const installHtml = isStandalone()
+      ? '<p class="muted">✅ 已以应用模式运行（已添加到主屏幕）。</p>'
+      : '<p class="muted">iPhone / iPad：用 Safari 打开本页 → 点「分享」→「添加到主屏幕」。Android：用 Chrome 打开 → 菜单「安装应用 / 添加到主屏幕」' +
+        (deferredInstall ? '，或点页面右上角的「安装应用」。' : '。') + '安装后可离线使用。</p>';
+    return '<h2 class="section-title">数据与备份</h2>' +
+      '<p class="section-sub">无账号、无服务器，所有数据只存在这台设备上。</p>' +
+      (mode !== 'indexeddb' && mode !== null
+        ? '<div class="warn">⚠️ 当前存储方式：' + esc(modeText) + '。建议尽快导出 JSON 备份。</div>' : '') +
+      '<section class="card"><h3>当前数据</h3><div class="kv">' +
+      '<span>玩家 <b>' + state.players.length + '</b></span><span>歌曲 <b>' + state.songs.length + '</b></span>' +
+      '<span>惩罚 <b>' + state.penalties.length + '</b></span><span>历史对局 <b>' + state.history.length + '</b></span>' +
+      '<span>存储 <b>' + esc(modeText) + '</b></span></div></section>' +
+      '<section class="card"><h3>JSON 备份 / 恢复</h3>' +
+      '<p class="muted small">备份包含玩家、歌曲、惩罚、历史与规则配置。恢复会覆盖当前全部数据，请先确认。</p>' +
+      '<div class="btn-row"><button type="button" class="btn btn-primary" data-action="export-backup">导出备份</button>' +
+      '<label class="btn btn-secondary" for="backup-file">恢复备份</label>' +
+      '<input id="backup-file" type="file" accept=".json,application/json" hidden></div>' +
+      (ui.backupReport ? '<p class="muted small" style="margin-top:10px">' + esc(ui.backupReport) + '</p>' : '') +
+      '<div class="warn" style="margin-top:12px">iOS 提醒：Safari 长期未使用时可能清理网站数据。添加到主屏幕可降低风险，但仍建议定期导出 JSON 备份，换手机时也能恢复。</div></section>' +
+      '<section class="card"><h3>安装到主屏幕</h3>' + installHtml + '</section>' +
+      '<section class="card"><h3>重置</h3>' +
+      '<div class="btn-row">' +
+      '<button type="button" class="btn btn-secondary" data-action="reset-defaults">恢复默认玩家/歌曲/惩罚</button>' +
+      '<button type="button" class="btn btn-danger" data-action="clear-history">清空历史对局</button></div>' +
+      '<p class="muted small" style="margin-top:8px">恢复默认资料会保留历史对局；清空历史会让所有连胜与统计归零。两者都需要确认。</p></section>';
+  }
+  async function importBackupFile(file) {
+    let obj;
+    try { obj = JSON.parse(await readFileText(file)); }
+    catch (e) { ui.backupReport = '恢复失败：文件不是有效的 JSON。'; render(); return; }
+    const validation = Core.validateBackup(obj);
+    if (!validation.ok) {
+      ui.backupReport = '恢复失败：' + validation.errors.join('；');
+      render(); return;
+    }
+    const ok = await confirmDialog('恢复备份',
+      '将用备份覆盖当前全部数据（玩家 ' + obj.data.players.length + '、歌曲 ' + obj.data.songs.length +
+      '、惩罚 ' + obj.data.penalties.length + '、历史 ' + obj.data.history.length + ' 局），未结算的对局也会被清除。确定吗？',
+      '覆盖恢复');
+    if (!ok) return;
+    state = normalizeState(obj.data);
+    draft = null;
+    ui.setupConfig = clone(state.lastConfig);
+    ui.selectedPlayerIds = state.selectedPlayerIds.slice();
+    ui.backupReport = '恢复成功，数据已更新。';
+    await saveStateNow();
+    await DB.remove('draft');
+    render(); toast('备份已恢复');
+  }
+
+  /* ---------- render dispatch ---------- */
+  function render() {
+    document.querySelectorAll('.tab-bar .tab').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.tab === ui.tab);
+    });
+    if (ui.tab === 'match') $app.innerHTML = renderMatch();
+    else if (ui.tab === 'players') $app.innerHTML = renderPlayers();
+    else if (ui.tab === 'songs') $app.innerHTML = renderSongs();
+    else if (ui.tab === 'penalties') $app.innerHTML = renderPenalties();
+    else if (ui.tab === 'history') $app.innerHTML = renderHistory();
+    else if (ui.tab === 'data') $app.innerHTML = renderData();
+  }
+
+  /* ---------- events ---------- */
+  function setConfigPath(path, value) {
+    const parts = path.split('.');
+    let target = ui.setupConfig;
+    for (let i = 0; i < parts.length - 1; i++) target = target[parts[i]];
+    target[parts[parts.length - 1]] = value;
+  }
+
+  document.querySelector('.tab-bar').addEventListener('click', e => {
+    const btn = e.target.closest('[data-tab]');
+    if (!btn) return;
+    ui.tab = btn.dataset.tab;
+    render();
+    window.scrollTo(0, 0);
+  });
+
+  $app.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const id = btn.dataset.id;
+    switch (action) {
+      case 'set-per': ui.setupConfig.songsPerPlayer = Number(btn.dataset.value); render(); break;
+      case 'set-draw-mode': ui.setupConfig.drawMode = btn.dataset.value; render(); break;
+      case 'set-count-type': ui.setupConfig.countType = btn.dataset.value; render(); break;
+      case 'start-match': startMatch(); break;
+      case 'redraw-slot': redrawSlot(Number(btn.dataset.player), Number(btn.dataset.song)); break;
+      case 'redraw-all': redrawAll(); break;
+      case 'skip-song': {
+        const pi = Number(btn.dataset.player), si = Number(btn.dataset.song);
+        draft.assignments[pi].scores[si] = '0';
+        draft.preview = null;
+        saveDraft(); render();
+        break;
+      }
+      case 'discard-draft': {
+        const ok = await confirmDialog('放弃本局', '确定放弃当前对局吗？已录入的分数会被清除。', '放弃');
+        if (ok) { draft = null; saveDraft(); ui.playingError = ''; render(); }
+        break;
+      }
+      case 'preview-result': previewToResult(); break;
+      case 'back-to-scoring':
+        draft.phase = 'playing'; draft.preview = null; saveDraft(); render();
+        break;
+      case 'redraw-penalty': {
+        const p = draft.preview.players.find(x => x.playerId === btn.dataset.playerId);
+        if (p && p.penalized) {
+          const chosen = Core.choosePenalty(state.penalties, p.finalLevel);
+          if (chosen) {
+            p.penalty = {
+              penaltyId: chosen.penalty.id, text: chosen.penalty.text,
+              category: chosen.penalty.category || '',
+              requestedLevel: chosen.requestedLevel, actualLevel: chosen.actualLevel,
+              fallback: chosen.fallback
+            };
+            saveDraft(); render();
+          } else toast('惩罚库为空，没有可抽的惩罚');
+        }
+        break;
+      }
+      case 'confirm-settlement': confirmSettlement(); break;
+
+      case 'save-player': savePlayer(); break;
+      case 'edit-player': {
+        const p = playerById(id);
+        if (p) { ui.playerForm = clone(p); render(); window.scrollTo(0, 0); }
+        break;
+      }
+      case 'cancel-player-edit': ui.playerForm = null; render(); break;
+      case 'delete-player': deletePlayer(id); break;
+
+      case 'save-song': saveSong(); break;
+      case 'edit-song': {
+        const s = songById(id);
+        if (s) { ui.songForm = clone(s); render(); window.scrollTo(0, 0); }
+        break;
+      }
+      case 'cancel-song-edit': ui.songForm = null; render(); break;
+      case 'toggle-song': {
+        const s = songById(id);
+        if (s) { s.enabled = s.enabled === false; saveState(); render(); }
+        break;
+      }
+      case 'delete-song': {
+        const s = songById(id);
+        if (!s) break;
+        const ok = await confirmDialog('删除歌曲', '确定删除《' + s.title + '》吗？', '删除');
+        if (ok) {
+          state.songs = state.songs.filter(x => x.id !== id);
+          if (ui.songForm && ui.songForm.id === id) ui.songForm = null;
+          saveState(); render(); toast('歌曲已删除');
+        }
+        break;
+      }
+      case 'export-csv':
+        download('ktv-songs.csv', Core.serializeSongsCSV(state.songs), 'text/csv;charset=utf-8');
+        toast('歌曲 CSV 已导出');
+        break;
+      case 'download-sample-csv':
+        download('ktv-songs-sample.csv', Core.serializeSongsCSV([
+          { title: '晴天', artist: '周杰伦', difficulty: 3, language: 'zh', tags: ['流行', '抒情'], enabled: true },
+          { title: 'Perfect', artist: 'Ed Sheeran', difficulty: 2, language: 'en', tags: ['pop', 'ballad'], enabled: true },
+          { title: 'Lemon', artist: '米津玄師', difficulty: 3, language: 'ja', tags: ['J-POP'], enabled: true },
+          { title: '示例,带逗号的歌名', artist: '示例歌手', difficulty: 1, language: 'zh', tags: ['示例'], enabled: false }
+        ]), 'text/csv;charset=utf-8');
+        break;
+
+      case 'save-penalty': savePenalty(); break;
+      case 'edit-penalty': {
+        const p = state.penalties.find(x => x.id === id);
+        if (p) { ui.penaltyForm = clone(p); render(); window.scrollTo(0, 0); }
+        break;
+      }
+      case 'cancel-penalty-edit': ui.penaltyForm = null; render(); break;
+      case 'toggle-penalty': {
+        const p = state.penalties.find(x => x.id === id);
+        if (p) { p.enabled = p.enabled === false; saveState(); render(); }
+        break;
+      }
+      case 'delete-penalty': {
+        const p = state.penalties.find(x => x.id === id);
+        if (!p) break;
+        const ok = await confirmDialog('删除惩罚', '确定删除「' + p.text + '」吗？', '删除');
+        if (ok) {
+          state.penalties = state.penalties.filter(x => x.id !== id);
+          if (ui.penaltyForm && ui.penaltyForm.id === id) ui.penaltyForm = null;
+          saveState(); render(); toast('惩罚已删除');
+        }
+        break;
+      }
+      case 'test-penalty-draw': {
+        const level = ui.penaltyLevel === 'all' ? 1 + Math.floor(Math.random() * 5) : Number(ui.penaltyLevel);
+        const chosen = Core.choosePenalty(state.penalties, level);
+        toast(chosen ? 'Lv.' + chosen.actualLevel + '：' + chosen.penalty.text : '惩罚库为空');
+        break;
+      }
+
+      case 'delete-history': {
+        const ok = await confirmDialog('删除历史记录', '确定删除这一局的记录吗？玩家统计与连胜会重新计算。', '删除');
+        if (ok) {
+          state.history = state.history.filter(r => r.id !== id);
+          saveState(); render(); toast('记录已删除');
+        }
+        break;
+      }
+
+      case 'export-backup': {
+        const backup = {
+          app: Core.APP_ID, version: Core.BACKUP_VERSION,
+          exportedAt: new Date().toISOString(),
+          data: clone(state)
+        };
+        download('ktv-party-backup-' + new Date().toISOString().slice(0, 10) + '.json',
+          JSON.stringify(backup, null, 2), 'application/json');
+        toast('备份已导出');
+        break;
+      }
+      case 'reset-defaults': {
+        const ok = await confirmDialog('恢复默认资料',
+          '玩家、歌曲、惩罚将恢复为默认内容（自定义内容会被清除），历史对局保留。确定吗？', '恢复默认');
+        if (ok) {
+          const defaults = defaultState();
+          state.players = defaults.players;
+          state.songs = defaults.songs;
+          state.penalties = defaults.penalties;
+          state.lastConfig = defaults.lastConfig;
+          state.selectedPlayerIds = defaults.selectedPlayerIds;
+          ui.setupConfig = clone(state.lastConfig);
+          ui.selectedPlayerIds = state.selectedPlayerIds.slice();
+          ui.playerForm = ui.songForm = ui.penaltyForm = null;
+          saveState(); render(); toast('已恢复默认资料');
+        }
+        break;
+      }
+      case 'clear-history': {
+        const ok = await confirmDialog('清空历史对局',
+          '确定清空全部 ' + state.history.length + ' 局历史吗？所有连胜与统计将归零，此操作不可撤销。', '清空');
+        if (ok) {
+          state.history = [];
+          saveState(); render(); toast('历史已清空');
+        }
+        break;
+      }
+    }
+  });
+
+  $app.addEventListener('change', e => {
+    const el = e.target;
+    if (el.matches('[data-select-player]')) {
+      const id = el.dataset.selectPlayer;
+      if (el.checked) {
+        if (ui.selectedPlayerIds.length >= 12) { el.checked = false; toast('最多选择 12 位玩家'); return; }
+        if (!ui.selectedPlayerIds.includes(id)) ui.selectedPlayerIds.push(id);
+      } else {
+        ui.selectedPlayerIds = ui.selectedPlayerIds.filter(x => x !== id);
+      }
+      state.selectedPlayerIds = ui.selectedPlayerIds.slice();
+      saveState(); render();
+      return;
+    }
+    if (el.matches('[data-config]')) {
+      const path = el.dataset.config;
+      let value;
+      if (el.type === 'checkbox') value = el.checked;
+      else if (el.type === 'number') value = el.value === '' ? '' : Number(el.value);
+      else value = el.value;
+      if (path === 'baseLevel') value = Number(value);
+      setConfigPath(path, value);
+      state.lastConfig = clone(ui.setupConfig);
+      saveState();
+      if (el.tagName === 'SELECT' || el.type === 'checkbox') render();
+      return;
+    }
+    if (el.id === 'csv-file' && el.files && el.files[0]) { importCSVFile(el.files[0]); el.value = ''; return; }
+    if (el.id === 'backup-file' && el.files && el.files[0]) { importBackupFile(el.files[0]); el.value = ''; return; }
+    if (el.id === 'song-filter-lang') { ui.songLang = el.value; render(); return; }
+    if (el.id === 'song-filter-diff') { ui.songDiff = el.value; render(); return; }
+    if (el.id === 'penalty-filter-level') { ui.penaltyLevel = el.value; render(); return; }
+  });
+
+  $app.addEventListener('input', e => {
+    const el = e.target;
+    if (el.matches('[data-score-player]') && draft) {
+      const pi = Number(el.dataset.scorePlayer), si = Number(el.dataset.scoreSong);
+      draft.assignments[pi].scores[si] = el.value;
+      draft.preview = null;
+      saveDraft();
+      // Update average + progress in place so the keyboard/focus is not disturbed.
+      const a = draft.assignments[pi];
+      const valid = a.scores.map(v => Core.validateScore(v)).filter(v => v.ok).map(v => v.value);
+      const avgEl = $app.querySelector('[data-avg="' + pi + '"]');
+      const labelEl = $app.querySelector('[data-avg-label="' + pi + '"]');
+      if (avgEl) avgEl.textContent = valid.length ? fmt(Core.average(valid)) : '—';
+      if (labelEl) labelEl.textContent = valid.length === a.scores.length ? '平均分' : '已填平均（' + valid.length + '/' + a.scores.length + '）';
+      const { filled, total } = filledCount();
+      const bar = $app.querySelector('[data-progress-bar]');
+      const text = $app.querySelector('[data-progress-text]');
+      if (bar) bar.style.width = (total ? filled / total * 100 : 0) + '%';
+      if (text) text.textContent = '已录入 ' + filled + ' / ' + total + ' 首';
+      return;
+    }
+    if (el.id === 'song-search') {
+      ui.songSearch = el.value;
+      const pos = el.selectionStart;
+      render();
+      const again = document.getElementById('song-search');
+      if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (err) { /* ignore */ } }
+    }
+  });
+
+  /* ---------- install prompt + service worker ---------- */
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstall = e;
+    document.getElementById('install-btn').hidden = false;
+  });
+  document.getElementById('install-btn').addEventListener('click', async () => {
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      await deferredInstall.userChoice.catch(() => null);
+      deferredInstall = null;
+      document.getElementById('install-btn').hidden = true;
+    } else {
+      ui.tab = 'data';
+      render();
+    }
+  });
+  if (isIOS() && !isStandalone()) {
+    const btn = document.getElementById('install-btn');
+    btn.hidden = false;
+    btn.textContent = '添加到主屏幕';
+  }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => { /* offline cache is best-effort */ });
+    });
+  }
+
+  /* ---------- init ---------- */
+  (async function init() {
+    const mode = await DB.ready();
+    const statusEl = document.getElementById('storage-status');
+    if (mode === 'indexeddb') statusEl.textContent = '本地数据 · 离线可用';
+    else if (mode === 'localstorage') statusEl.textContent = '本地数据（降级存储）· 建议导出备份';
+    else statusEl.textContent = '⚠️ 浏览器存储不可用，数据刷新会丢失';
+    const saved = await DB.load('appState');
+    state = normalizeState(saved);
+    if (!saved) await saveStateNow();
+    const savedDraft = await DB.load('draft');
+    if (savedDraft && savedDraft.assignments && !savedDraft.settled &&
+        savedDraft.playerIds && savedDraft.playerIds.every(id => playerById(id))) {
+      draft = savedDraft;
+      ui.setupConfig = clone(draft.config);
+      ui.selectedPlayerIds = draft.playerIds.slice();
+    } else {
+      draft = null;
+      ui.setupConfig = clone(state.lastConfig);
+      ui.selectedPlayerIds = state.selectedPlayerIds.filter(id => {
+        const p = playerById(id); return p && p.active !== false;
+      });
+    }
+    render();
+  })();
+})();
+
+</script>
+</body>
+</html>

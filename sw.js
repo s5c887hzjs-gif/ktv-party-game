@@ -1,5 +1,5 @@
 /* KTV Party Game service worker (flat GitHub Pages deploy): offline app-shell cache. */
-const CACHE_VERSION = 'ktv-party-v1';
+const CACHE_VERSION = 'ktv-party-v2';
 const APP_SHELL = [
   './',
   './index.html',

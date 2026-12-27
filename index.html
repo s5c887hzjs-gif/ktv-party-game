@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>KTV 派对竞技</title>
-  <meta name="description" content="多人 KTV 派对竞技游戏：随机抽歌、手动录入评分、连胜免罚与安全连胜风险，离线可用，数据只存在本机。">
+  <meta name="description" content="多人 KTV 派对竞技游戏：随机抽歌、手动录入评分、连胜免罚与安全连胜风险。">
   <meta name="theme-color" content="#111111">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -76,7 +76,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: #111; color: #fff; border-radius: 12px; font-size: 22px;
 }
 .brand h1 { font-size: 19px; margin: 0; letter-spacing: .01em; }
-.storage-status { margin: 0; font-size: 12px; color: var(--muted); }
 
 .app-main {
   max-width: 880px; margin: 0 auto;
@@ -263,7 +262,6 @@ details.history-detail summary { cursor: pointer; font-weight: 600; min-height: 
         <span class="brand-mark" aria-hidden="true">♪</span>
         <div>
           <h1>KTV 派对竞技</h1>
-          <p id="storage-status" class="storage-status">本地数据 · 离线可用</p>
         </div>
       </div>
       <button id="install-btn" class="btn btn-ghost" type="button" hidden>安装应用</button>
@@ -390,13 +388,32 @@ details.history-detail summary { cursor: pointer; font-weight: 600; min-height: 
     if (['false', '0', 'no', 'n', '否', '禁用', '关闭', 'off'].includes(s)) return false;
     return null;
   }
+  // Song language options. Built-in songs only cover zh/en/ja; the rest are
+  // available for custom songs and CSV import.
+  const LANGUAGES = [
+    { code: 'zh', label: '中文', aliases: ['zh', 'cn', '中文', '汉语', '华语', '普通话', 'chinese', 'mandarin'] },
+    { code: 'yue', label: '粤语', aliases: ['yue', '粤语', '广东话', 'cantonese'] },
+    { code: 'en', label: '英文', aliases: ['en', '英文', '英语', 'english'] },
+    { code: 'ja', label: '日语', aliases: ['ja', 'jp', '日文', '日语', '日本語', 'japanese'] },
+    { code: 'ko', label: '韩语', aliases: ['ko', 'kr', '韩文', '韩语', '한국어', 'korean'] },
+    { code: 'es', label: '西班牙语', aliases: ['es', '西班牙语', '西班牙文', 'español', 'spanish'] },
+    { code: 'fr', label: '法语', aliases: ['fr', '法语', '法文', 'français', 'french'] },
+    { code: 'de', label: '德语', aliases: ['de', '德语', '德文', 'deutsch', 'german'] },
+    { code: 'pt', label: '葡萄牙语', aliases: ['pt', '葡萄牙语', '葡萄牙文', 'português', 'portuguese'] },
+    { code: 'it', label: '意大利语', aliases: ['it', '意大利语', '意大利文', 'italiano', 'italian'] },
+    { code: 'ru', label: '俄语', aliases: ['ru', '俄语', '俄文', 'русский', 'russian'] },
+    { code: 'ar', label: '阿拉伯语', aliases: ['ar', '阿拉伯语', '阿拉伯文', 'العربية', 'arabic'] },
+    { code: 'hi', label: '印地语', aliases: ['hi', '印地语', '印地文', 'हिन्दी', 'hindi'] },
+    { code: 'th', label: '泰语', aliases: ['th', '泰语', '泰文', 'ไทย', 'thai'] },
+    { code: 'vi', label: '越南语', aliases: ['vi', '越南语', '越南文', 'tiếng việt', 'vietnamese'] },
+    { code: 'id', label: '印尼语', aliases: ['id', '印尼语', '印度尼西亚语', 'bahasa indonesia', 'indonesian'] },
+    { code: 'other', label: '其他', aliases: ['other', '其他', '其它'] }
+  ];
   function normalizeLanguage(v) {
     const s = String(v == null ? '' : v).trim().toLowerCase();
     if (!s) return 'zh';
-    if (['zh', 'cn', '中文', '汉语', '华语', 'chinese'].includes(s)) return 'zh';
-    if (['en', '英文', '英语', 'english'].includes(s)) return 'en';
-    if (['ja', 'jp', '日文', '日语', '日本語', 'japanese'].includes(s)) return 'ja';
-    return null;
+    const hit = LANGUAGES.find(l => l.aliases.includes(s));
+    return hit ? hit.code : null;
   }
   function splitTags(v) {
     if (Array.isArray(v)) return v.map(x => String(x).trim()).filter(Boolean);
@@ -440,7 +457,7 @@ details.history-detail summary { cursor: pointer; font-weight: 600; min-height: 
         }
       }
       const language = normalizeLanguage(get('language'));
-      if (!language) { errors.push({ line, message: '语言只能是 zh/en/ja：' + get('language') }); continue; }
+      if (!language) { errors.push({ line, message: '语言不受支持（可用 ' + LANGUAGES.map(l => l.code).join('/') + '）：' + get('language') }); continue; }
       const enabled = parseEnabled(get('enabled'));
       if (enabled === null) { errors.push({ line, message: 'enabled 无法识别：' + get('enabled') }); continue; }
       songs.push({
@@ -862,7 +879,7 @@ details.history-detail summary { cursor: pointer; font-weight: 600; min-height: 
   }
 
   return {
-    APP_ID, BACKUP_VERSION, DEFAULT_CONFIG,
+    APP_ID, BACKUP_VERSION, DEFAULT_CONFIG, LANGUAGES,
     round, clamp, shuffle, pickRandom, makeId,
     validateScore, average,
     parseCSVRows, parseSongsCSV, serializeSongsCSV, songKey, dedupeSongs, splitTags, normalizeLanguage,
@@ -1135,7 +1152,15 @@ details.history-detail summary { cursor: pointer; font-weight: 600; min-height: 
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
-  function langName(l) { return { zh: '中文', en: '英文', ja: '日语' }[l] || l; }
+  function langName(l) {
+    const hit = (Core.LANGUAGES || []).find(x => x.code === l);
+    return hit ? hit.label : l;
+  }
+  function languageOptions(selected, includeAll) {
+    const opts = (includeAll ? [['all', '全部语言']] : [])
+      .concat((Core.LANGUAGES || []).map(l => [l.code, l.label]));
+    return opts.map(o => '<option value="' + o[0] + '"' + (selected === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('');
+  }
   function stars(d) { return '★'.repeat(d) + '☆'.repeat(5 - d); }
   function fmt(n) {
     if (n === null || n === undefined || !Number.isFinite(Number(n))) return '—';
@@ -1318,8 +1343,7 @@ details.history-detail summary { cursor: pointer; font-weight: 600; min-height: 
         ? '全员同曲按所有玩家难度范围的交集抽歌；交集内没歌会明确报错，不会偷偷放宽。'
         : '独立抽歌时，每人按自己的难度范围抽。') + '</p></div>' +
       '<div class="field"><label for="cfg-language">歌曲语言</label><select id="cfg-language" data-config="language">' +
-      [['all', '全部语言'], ['zh', '中文'], ['en', '英文'], ['ja', '日语']]
-        .map(o => '<option value="' + o[0] + '"' + (cfg.language === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+      languageOptions(cfg.language, true) +
       '</select></div>' +
       '<div class="switch-row"><span class="switch-label" id="avoid-label">避开最近 3 局唱过的歌</span>' +
       '<span class="switch"><input type="checkbox" data-config="avoidRecent" aria-labelledby="avoid-label"' + (cfg.avoidRecent ? ' checked' : '') + '><span class="track"></span></span></div>' +
@@ -1764,8 +1788,11 @@ details.history-detail summary { cursor: pointer; font-weight: 600; min-height: 
     const f = ui.songForm || blankSongForm();
     const songs = filteredSongs();
     const shown = songs.slice(0, 200);
-    const counts = { zh: 0, en: 0, ja: 0 };
-    state.songs.forEach(s => { if (counts[s.language] !== undefined) counts[s.language]++; });
+    const counts = {};
+    state.songs.forEach(s => { counts[s.language] = (counts[s.language] || 0) + 1; });
+    const countSummary = (Core.LANGUAGES || [])
+      .filter(l => counts[l.code])
+      .map(l => l.label + ' ' + counts[l.code]).join(' · ');
     const form = '<section class="card"><h3>' + (f.id ? '编辑歌曲' : '添加歌曲') + '</h3>' +
       '<div class="grid-2">' +
       '<div class="field"><label for="song-title">歌名</label><input id="song-title" type="text" maxlength="80" value="' + esc(f.title) + '" autocomplete="off"></div>' +
@@ -1774,7 +1801,7 @@ details.history-detail summary { cursor: pointer; font-weight: 600; min-height: 
       '<div class="field"><label for="song-difficulty">难度</label><select id="song-difficulty">' +
       [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (Number(f.difficulty) === n ? ' selected' : '') + '>' + n + ' 星</option>').join('') + '</select></div>' +
       '<div class="field"><label for="song-language">语言</label><select id="song-language">' +
-      [['zh', '中文'], ['en', '英文'], ['ja', '日语']].map(o => '<option value="' + o[0] + '"' + (f.language === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>' +
+      languageOptions(f.language, false) + '</select></div>' +
       '<div class="field"><label for="song-tags">标签<span class="hint"> 用 ; 分隔</span></label><input id="song-tags" type="text" value="' + esc(Array.isArray(f.tags) ? f.tags.join(';') : f.tags) + '" placeholder="流行;抒情"></div></div>' +
       '<div class="switch-row"><span class="switch-label" id="song-enabled-label">启用（可被抽中）</span>' +
       '<span class="switch"><input id="song-enabled" type="checkbox" aria-labelledby="song-enabled-label"' + (f.enabled !== false ? ' checked' : '') + '><span class="track"></span></span></div>' +
@@ -1804,12 +1831,12 @@ details.history-detail summary { cursor: pointer; font-weight: 600; min-height: 
     ).join('');
 
     return '<h2 class="section-title">歌曲库</h2>' +
-      '<p class="section-sub">共 ' + state.songs.length + ' 首（中文 ' + counts.zh + ' · 英文 ' + counts.en + ' · 日语 ' + counts.ja + '），只存歌名等信息，无歌词无音频。</p>' +
+      '<p class="section-sub">共 ' + state.songs.length + ' 首' + (countSummary ? '（' + countSummary + '）' : '') + '，只存歌名等信息，无歌词无音频。</p>' +
       form + io +
       '<div class="toolbar">' +
       '<input type="search" id="song-search" placeholder="搜索歌名 / 歌手 / 标签" value="' + esc(ui.songSearch) + '" aria-label="搜索歌曲">' +
       '<select id="song-filter-lang" aria-label="按语言筛选">' +
-      [['all', '全部语言'], ['zh', '中文'], ['en', '英文'], ['ja', '日语']].map(o => '<option value="' + o[0] + '"' + (ui.songLang === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>' +
+      languageOptions(ui.songLang, true) + '</select>' +
       '<select id="song-filter-diff" aria-label="按难度筛选"><option value="all"' + (ui.songDiff === 'all' ? ' selected' : '') + '>全部难度</option>' +
       [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (ui.songDiff === String(n) ? ' selected' : '') + '>' + n + ' 星</option>').join('') + '</select></div>' +
       '<section class="card"><h3>歌曲列表（' + songs.length + '）</h3>' +
@@ -2311,10 +2338,8 @@ details.history-detail summary { cursor: pointer; font-weight: 600; min-height: 
   /* ---------- init ---------- */
   (async function init() {
     const mode = await DB.ready();
-    const statusEl = document.getElementById('storage-status');
-    if (mode === 'indexeddb') statusEl.textContent = '本地数据 · 离线可用';
-    else if (mode === 'localstorage') statusEl.textContent = '本地数据（降级存储）· 建议导出备份';
-    else statusEl.textContent = '⚠️ 浏览器存储不可用，数据刷新会丢失';
+    if (mode === 'localstorage') toast('存储已降级，建议定期导出备份');
+    else if (mode !== 'indexeddb') toast('⚠️ 浏览器存储不可用，数据刷新会丢失');
     const saved = await DB.load('appState');
     state = normalizeState(saved);
     if (!saved) await saveStateNow();
